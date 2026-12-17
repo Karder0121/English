@@ -1,69 +1,135 @@
-import Image from "next/image";
+"use client";
+import Link from "next/link";
+import { useSession } from "@/lib/auth-client";
+import { useApi } from "@/lib/api";
+import { LEVEL_COLOR, LEVEL_DESC } from "@/lib/labels";
+
+type Me = {
+  user: { name: string };
+  profile: { level: string | null; dailyNew: number; streak: number; xp: number };
+  due: number;
+  learned: number;
+  today: { newWords: number; reviews: number; xp: number };
+};
 
 export default function Home() {
+  const { data: session, isPending } = useSession();
+  if (isPending) return null;
+  return session ? <Dashboard /> : <Landing />;
+}
+
+function Dashboard() {
+  const { data: m } = useApi<Me>("/api/me");
+  if (!m) return <p className="text-slate-500">Đang tải...</p>;
+  const goalPct = Math.min(100, Math.round((m.today.newWords / Math.max(1, m.profile.dailyNew)) * 100));
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="space-y-4">
+      <div className="card p-6 bg-gradient-to-br from-indigo-600 to-violet-600 text-white border-0">
+        <p className="opacity-80">Xin chào, {m.user.name}!</p>
+        <h1 className="text-2xl font-bold mt-1 mb-4">
+          {m.due > 0 ? `Hôm nay bạn có ${m.due} từ cần ôn` : "Bạn đã ôn hết từ đến hạn 👏"}
+        </h1>
+        <div className="h-2 bg-white/25 rounded-full overflow-hidden mb-1">
+          <div className="h-full bg-white" style={{ width: `${goalPct}%` }} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <p className="text-sm opacity-90 mb-4">Mục tiêu từ mới: {m.today.newWords}/{m.profile.dailyNew}</p>
+        <Link href="/learn" className="btn bg-white text-indigo-700 hover:bg-indigo-50">Học ngay →</Link>
+      </div>
+      <div className="grid grid-cols-3 gap-3">
+        <Tile n={`${m.profile.streak}🔥`} label="Chuỗi ngày" />
+        <Tile n={m.learned} label="Từ đã học" />
+        <Tile n={m.profile.xp} label="XP" />
+      </div>
+      <div className="card p-5 flex items-center gap-4">
+        {m.profile.level ? (
+          <>
+            <span className={`chip text-lg px-3 py-1 ${LEVEL_COLOR[m.profile.level]}`}>{m.profile.level}</span>
+            <div className="flex-1">
+              <p className="font-semibold">Trình độ: {LEVEL_DESC[m.profile.level]}</p>
+              <p className="text-sm text-slate-500">Theo bài test đầu vào</p>
+            </div>
+            <Link href="/placement" className="text-sm text-indigo-600">Làm lại test</Link>
+          </>
+        ) : (
+          <>
+            <div className="text-3xl">📝</div>
+            <div className="flex-1">
+              <p className="font-semibold">Bạn chưa làm test trình độ</p>
+              <p className="text-sm text-slate-500">10 phút để Lexi xếp lộ trình phù hợp</p>
+            </div>
+            <Link href="/placement" className="btn-primary">Làm test</Link>
+          </>
+        )}
+      </div>
+      <div className="grid md:grid-cols-3 gap-3">
+        <Soon icon="💬" title="Giao tiếp" text="Mẫu câu, luyện phản xạ nói theo chủ đề đời thường" />
+        <Soon icon="🎯" title="IELTS · TOEIC" text="Luyện đề đúng định dạng, có chấm điểm" />
+        <Soon icon="🎮" title="Game ôn tập" text="Ghép từ, nghe chép chính tả, xếp câu, bảng xếp hạng" />
+      </div>
+    </div>
+  );
+}
+
+function Landing() {
+  return (
+    <div className="space-y-10 py-6">
+      <section className="text-center max-w-2xl mx-auto">
+        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+          Học từ vựng tiếng Anh <span className="text-indigo-600">mỗi ngày</span>, đúng trình độ của bạn
+        </h1>
+        <p className="text-lg text-slate-600 mb-6">
+          Test đầu vào miễn phí, 8.600+ từ theo khung CEFR từ nguồn học thuật uy tín, flashcard lặp lại ngắt quãng giúp nhớ lâu.
+        </p>
+        <div className="flex gap-3 justify-center flex-wrap">
+          <Link href="/signup" className="btn-primary text-lg px-6 py-3">Bắt đầu miễn phí</Link>
+          <Link href="/vocab" className="btn-ghost text-lg px-6 py-3">Xem kho từ vựng</Link>
         </div>
-      </main>
+      </section>
+      <section className="grid md:grid-cols-3 gap-4">
+        <Feature icon="📝" title="Test trình độ đầu vào" text="Đánh giá từ vựng và ngữ pháp, xếp bạn vào trình độ A1–C2." />
+        <Feature icon="🧠" title="Nhớ lâu với SM-2" text="Thuật toán lặp lại ngắt quãng nhắc bạn ôn đúng lúc sắp quên." />
+        <Feature icon="🔊" title="Phát âm và ví dụ" text="Nghe phát âm, xem phiên âm IPA, định nghĩa và câu ví dụ cho từng từ." />
+      </section>
+      <section className="card p-5 text-sm text-slate-600">
+        <h2 className="font-semibold text-slate-800 mb-2">Nguồn dữ liệu</h2>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>Danh sách từ theo trình độ: <b>CEFR-J Wordlist</b> (Tono Laboratory, ĐH Ngoại ngữ Tokyo) và <b>Octanove Vocabulary Profile C1/C2</b> (CC BY-SA 4.0).</li>
+          <li>Định nghĩa, phiên âm, ví dụ và audio: <b>Wiktionary</b> qua Free Dictionary API (CC BY-SA).</li>
+          <li>Nghĩa tiếng Việt: biên soạn cho Lexi.</li>
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function Tile({ n, label }: { n: React.ReactNode; label: string }) {
+  return (
+    <div className="card p-4 text-center">
+      <div className="text-2xl font-bold">{n}</div>
+      <div className="text-xs text-slate-500">{label}</div>
+    </div>
+  );
+}
+
+function Feature({ icon, title, text }: { icon: string; title: string; text: string }) {
+  return (
+    <div className="card p-5">
+      <div className="text-3xl mb-2">{icon}</div>
+      <h3 className="font-semibold mb-1">{title}</h3>
+      <p className="text-sm text-slate-600">{text}</p>
+    </div>
+  );
+}
+
+function Soon({ icon, title, text }: { icon: string; title: string; text: string }) {
+  return (
+    <div className="card p-5 opacity-80">
+      <div className="flex items-center gap-2 mb-1">
+        <span className="text-2xl">{icon}</span>
+        <h3 className="font-semibold">{title}</h3>
+        <span className="chip bg-slate-100 text-slate-500 ml-auto">Sắp có</span>
+      </div>
+      <p className="text-sm text-slate-600">{text}</p>
     </div>
   );
 }

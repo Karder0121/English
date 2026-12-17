@@ -1,0 +1,92 @@
+import { sqliteTable, text, integer, real, primaryKey, index } from "drizzle-orm/sqlite-core";
+
+// ---- better-auth tables ----
+export const user = sqliteTable("user", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  emailVerified: integer("email_verified", { mode: "boolean" }).notNull().default(false),
+  image: text("image"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+});
+
+export const session = sqliteTable("session", {
+  id: text("id").primaryKey(),
+  expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+  token: text("token").notNull().unique(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+});
+
+export const account = sqliteTable("account", {
+  id: text("id").primaryKey(),
+  accountId: text("account_id").notNull(),
+  providerId: text("provider_id").notNull(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  accessToken: text("access_token"),
+  refreshToken: text("refresh_token"),
+  idToken: text("id_token"),
+  accessTokenExpiresAt: integer("access_token_expires_at", { mode: "timestamp_ms" }),
+  refreshTokenExpiresAt: integer("refresh_token_expires_at", { mode: "timestamp_ms" }),
+  scope: text("scope"),
+  password: text("password"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+});
+
+export const verification = sqliteTable("verification", {
+  id: text("id").primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }),
+});
+
+// ---- app tables ----
+export const profile = sqliteTable("profile", {
+  userId: text("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
+  level: text("level"), // CEFR level from placement test, e.g. "B1"
+  placementScore: integer("placement_score"),
+  placementDetail: text("placement_detail"), // JSON
+  placementAt: integer("placement_at", { mode: "timestamp_ms" }),
+  dailyNew: integer("daily_new").notNull().default(10),
+  xp: integer("xp").notNull().default(0),
+  streak: integer("streak").notNull().default(0),
+  lastStudyDay: text("last_study_day"), // YYYY-MM-DD (Asia/Ho_Chi_Minh)
+});
+
+// Spaced repetition state per user & word (SM-2)
+export const wordProgress = sqliteTable(
+  "word_progress",
+  {
+    userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    wordId: integer("word_id").notNull(),
+    ease: real("ease").notNull().default(2.5),
+    interval: integer("interval").notNull().default(0), // days
+    reps: integer("reps").notNull().default(0),
+    lapses: integer("lapses").notNull().default(0),
+    due: integer("due", { mode: "timestamp_ms" }).notNull(),
+    firstSeen: integer("first_seen", { mode: "timestamp_ms" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.wordId] }), index("wp_due_idx").on(t.userId, t.due)],
+);
+
+// One row per user per day
+export const dailyStat = sqliteTable(
+  "daily_stat",
+  {
+    userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    day: text("day").notNull(),
+    reviews: integer("reviews").notNull().default(0),
+    newWords: integer("new_words").notNull().default(0),
+    correct: integer("correct").notNull().default(0),
+    xp: integer("xp").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })],
+);
