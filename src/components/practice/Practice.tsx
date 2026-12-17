@@ -36,10 +36,12 @@ const isRight = (answer: string, it: PWord) => forms(it).some((f) => normalize(f
 
 // Finds an example sentence from the dictionary that uses the word (any ending: -s, -ed, -ing...).
 async function findExample(it: Item) {
+  // short words, contractions and abbreviations ('m, a, a.m.) make confusing gap-fills
+  if (it.w.length < 3 || !/^[a-z][a-z -]*$/i.test(it.w)) return null;
   const entry = await Promise.race([lookup(it.w), new Promise<null>((r) => setTimeout(() => r(null), 5000))]);
   for (const s of entry?.senses ?? []) {
     if (!s.example) continue;
-    const m = s.example.match(new RegExp(`\\b${esc(it.w)}[a-z]{0,3}\\b`, "i"));
+    const m = s.example.match(new RegExp(`\\b${esc(it.w)}${it.w.length >= 4 ? "[a-z]{0,3}" : ""}\\b`, "i"));
     if (m && m.index !== undefined) {
       return { before: s.example.slice(0, m.index), blank: m[0], after: s.example.slice(m.index + m[0].length) };
     }
