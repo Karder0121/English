@@ -8,7 +8,7 @@ import { randomSample } from "@/lib/shuffle";
 
 type Props = { topic: Topic; onDone: (score: number) => void };
 
-function Bar({ i, n }: { i: number; n: number }) {
+export function Bar({ i, n }: { i: number; n: number }) {
   return (
     <div className="flex items-center gap-3 mb-4">
       <div className="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -19,7 +19,7 @@ function Bar({ i, n }: { i: number; n: number }) {
   );
 }
 
-function Feedback({ ok, children }: { ok: boolean; children: React.ReactNode }) {
+export function Feedback({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
     <div className={`rounded-xl p-3 mt-4 text-sm ${ok ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-800"}`}>
       <b>{ok ? "Chính xác! " : "Chưa đúng. "}</b>
@@ -29,7 +29,7 @@ function Feedback({ ok, children }: { ok: boolean; children: React.ReactNode }) 
 }
 
 // Runs a list of questions and reports the average score at the end
-function useRun(n: number, onDone: (s: number) => void) {
+export function useRun(n: number, onDone: (s: number) => void) {
   const [i, setI] = useState(0);
   const [scores, setScores] = useState<number[]>([]);
   const [answered, setAnswered] = useState<number | null>(null);
@@ -43,7 +43,7 @@ function useRun(n: number, onDone: (s: number) => void) {
 }
 
 // Resets per-question state when the question changes (React's "adjust state during render" pattern)
-function useResetOn(dep: unknown, reset: () => void) {
+export function useResetOn(dep: unknown, reset: () => void) {
   const [prev, setPrev] = useState(dep);
   if (prev !== dep) {
     setPrev(dep);
@@ -51,7 +51,7 @@ function useResetOn(dep: unknown, reset: () => void) {
   }
 }
 
-function NextBtn({ onClick, last }: { onClick: () => void; last: boolean }) {
+export function NextBtn({ onClick, last }: { onClick: () => void; last: boolean }) {
   return <button className="btn-primary w-full mt-4" onClick={onClick}>{last ? "Xem kết quả" : "Tiếp tục →"}</button>;
 }
 

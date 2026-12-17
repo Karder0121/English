@@ -6,6 +6,7 @@ import { useSession, signOut } from "@/lib/auth-client";
 const LINKS = [
   { href: "/", label: "Trang chủ", icon: "🏠" },
   { href: "/learn", label: "Học từ", icon: "🧠" },
+  { href: "/luyen-tap", label: "Luyện tập", icon: "✏️" },
   { href: "/giao-tiep", label: "Giao tiếp", icon: "💬" },
   { href: "/vocab", label: "Từ vựng", icon: "📚" },
   { href: "/progress", label: "Tiến độ", icon: "📈" },
@@ -59,7 +60,7 @@ export default function Nav() {
           </div>
         </div>
       </header>
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-5 pb-[env(safe-area-inset-bottom)]">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 grid grid-cols-6 pb-[env(safe-area-inset-bottom)]">
         {LINKS.filter((l) => !("desktopOnly" in l)).map((l) => (
           <Link
             key={l.href}
