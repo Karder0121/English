@@ -111,3 +111,16 @@ export const translationCache = sqliteTable("translation_cache", {
   vi: text("vi").notNull(),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
 });
+
+// Best score per listening/dictation lesson
+export const listeningProgress = sqliteTable(
+  "listening_progress",
+  {
+    userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    lessonId: text("lesson_id").notNull(),
+    best: integer("best").notNull().default(0), // 0..100
+    attempts: integer("attempts").notNull().default(0),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.lessonId] })],
+);

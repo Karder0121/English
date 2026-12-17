@@ -7,8 +7,9 @@ const LINKS = [
   { href: "/", label: "Trang chủ", icon: "🏠" },
   { href: "/learn", label: "Học từ", icon: "🧠" },
   { href: "/luyen-tap", label: "Luyện tập", icon: "✏️" },
+  { href: "/luyen-nghe", label: "Luyện nghe", icon: "🎧" },
   { href: "/giao-tiep", label: "Giao tiếp", icon: "💬" },
-  { href: "/vocab", label: "Từ vựng", icon: "📚" },
+  { href: "/vocab", label: "Từ vựng", icon: "📚", desktopOnly: true },
   { href: "/progress", label: "Tiến độ", icon: "📈" },
   { href: "/placement", label: "Test", icon: "📝", desktopOnly: true },
 ];
@@ -30,7 +31,7 @@ export default function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium ${active(l.href) ? "bg-indigo-50 text-indigo-700" : "text-slate-600 hover:bg-slate-100"}`}
+                className={`px-2 lg:px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap ${active(l.href) ? "bg-indigo-50 text-indigo-700" : "text-slate-600 hover:bg-slate-100"}`}
               >
                 {l.label}
               </Link>
@@ -39,7 +40,7 @@ export default function Nav() {
           <div className="ml-auto flex items-center gap-2 text-sm">
             {data?.user ? (
               <>
-                <span className="hidden sm:inline text-slate-600">Chào, {data.user.name}</span>
+                <span className="hidden xl:inline text-slate-600">Chào, {data.user.name}</span>
                 <button
                   className="text-slate-500 hover:text-slate-900"
                   onClick={async () => {
