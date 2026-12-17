@@ -104,3 +104,10 @@ export const conversationProgress = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.topicId, t.activity] })],
 );
+
+// Shared cache of Vietnamese machine translations for English definitions and examples
+export const translationCache = sqliteTable("translation_cache", {
+  src: text("src").primaryKey(),
+  vi: text("vi").notNull(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+});

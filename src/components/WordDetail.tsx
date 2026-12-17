@@ -1,5 +1,6 @@
 "use client";
 import { useDictionary } from "@/lib/dictionary";
+import { useTranslations } from "@/lib/translate";
 import { speak } from "@/lib/speech";
 import { LEVEL_COLOR, POS_VI } from "@/lib/labels";
 
@@ -20,6 +21,8 @@ export function SpeakButton({ text, className = "" }: { text: string; className?
 
 export default function WordDetail({ word, showVi = true }: { word: WordData; showVi?: boolean }) {
   const { entry, loading } = useDictionary(word.w);
+  const texts = entry ? entry.senses.flatMap((s) => (s.example ? [s.def, s.example] : [s.def])) : [];
+  const tr = useTranslations(texts);
   return (
     <div className="text-left">
       <div className="flex items-center gap-3 flex-wrap">
@@ -38,19 +41,29 @@ export default function WordDetail({ word, showVi = true }: { word: WordData; sh
         {loading && <p className="text-sm text-slate-400">Đang tải định nghĩa...</p>}
         {entry?.senses.map((s, i) => (
           <div key={i} className="text-sm">
-            <span className="text-slate-400 italic mr-1">{s.pos}</span>
+            <span className="text-slate-400 italic mr-1">({POS_VI[s.pos] ?? s.pos})</span>
             <span className="text-slate-800">{s.def}</span>
+            <Vi text={tr.map[s.def]} loading={tr.loading} />
             {s.example && (
               <p className="text-slate-500 mt-0.5 flex items-start gap-1">
                 <span>“{s.example}”</span>
                 <button type="button" className="shrink-0" aria-label="Đọc câu ví dụ" onClick={(e) => { e.stopPropagation(); speak(s.example!); }}>🔈</button>
               </p>
             )}
+            {s.example && (
+              <Vi text={tr.map[s.example]} loading={tr.loading} />
+            )}
           </div>
         ))}
         {!loading && !entry && <p className="text-sm text-slate-400">Chưa có định nghĩa tiếng Anh cho từ này.</p>}
       </div>
-      {entry && <p className="text-[11px] text-slate-400 mt-4">Định nghĩa: Wiktionary qua Free Dictionary API (CC BY-SA)</p>}
+      {entry && <p className="text-[11px] text-slate-400 mt-4">Định nghĩa: Wiktionary qua Free Dictionary API (CC BY-SA). Bản dịch tiếng Việt của định nghĩa và ví dụ là dịch máy (MyMemory), chỉ để tham khảo.</p>}
     </div>
   );
+}
+
+function Vi({ text, loading }: { text?: string; loading: boolean }) {
+  if (text) return <span className="block text-indigo-700/80 text-[13px]">→ {text}</span>;
+  if (loading) return <span className="block text-slate-300 text-[13px]">đang dịch...</span>;
+  return null;
 }
