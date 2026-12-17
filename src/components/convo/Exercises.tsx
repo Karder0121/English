@@ -273,7 +273,7 @@ export function Speak({ topic, onDone }: Props) {
           </button>
         )}
         {s === null && (
-          rec.supported ? (
+          rec.supported && !rec.serviceDown ? (
             <div>
               <button
                 onClick={rec.listening ? rec.stop : record}
@@ -281,10 +281,12 @@ export function Speak({ topic, onDone }: Props) {
                 aria-label={rec.listening ? "Dừng ghi âm" : "Bấm để nói"}
               >🎤</button>
               <p className="text-sm text-slate-500 mt-2">{rec.listening ? `Đang nghe... ${timer}s (bấm để dừng)` : "Bấm micro rồi nói câu trả lời bằng tiếng Anh"}</p>
-              {rec.error && <p className="text-sm text-rose-600 mt-2">{rec.error}</p>}
+              {rec.error && <p className="text-sm text-rose-600 mt-2 text-left">{rec.error}</p>}
             </div>
           ) : (
-            <p className="text-sm text-amber-700 bg-amber-50 rounded-lg p-2 mb-2">Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy dùng Chrome, Edge hoặc Safari, hoặc gõ câu trả lời bên dưới.</p>
+            <p className="text-sm text-amber-700 bg-amber-50 rounded-lg p-2 mb-2 text-left">
+              {rec.error || `${rec.unsupportedBrowser ? `Trình duyệt ${rec.unsupportedBrowser}` : "Trình duyệt này"} không có dịch vụ nhận giọng nói. Hãy mở web bằng Google Chrome hoặc Microsoft Edge.`} Tạm thời bạn có thể gõ câu trả lời bên dưới.
+            </p>
           )
         )}
         {s === null && (

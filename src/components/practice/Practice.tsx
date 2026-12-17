@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Bar, Feedback, NextBtn, useResetOn } from "@/components/convo/Exercises";
 import { speak, speakTTS } from "@/lib/speech";
 import { normalize } from "@/lib/textmatch";
-import { useRecognition } from "@/lib/recognition";
+import { useRecognition, useRecorder } from "@/lib/recognition";
 import { randomSample } from "@/lib/shuffle";
 import { lookup } from "@/lib/dictionary";
 
@@ -79,7 +79,7 @@ async function buildQuestions(items: Item[], type: QType | "mix", canSpeak: bool
 
 /* ---------- one practice round ---------- */
 export default function Practice({ items, type, onFinish }: { items: Item[]; type: QType | "mix"; onFinish: (r: Results) => void }) {
-  const rec = useRecognition();
+  const canSpeak = typeof navigator !== "undefined" && !!navigator.mediaDevices;
   const [qs, setQs] = useState<Q[] | null>(null);
   const [i, setI] = useState(0);
   const [answered, setAnswered] = useState(false);
@@ -87,9 +87,9 @@ export default function Practice({ items, type, onFinish }: { items: Item[]; typ
 
   useEffect(() => {
     let off = false;
-    buildQuestions(items, type, rec.supported).then((q) => !off && setQs(q));
+    buildQuestions(items, type, canSpeak).then((q) => !off && setQs(q));
     return () => { off = true; };
-  }, [items, type, rec.supported]);
+  }, [items, type, canSpeak]);
 
   if (!qs) return <div className="card p-8 text-center text-slate-500">Đang chuẩn bị bài tập...</div>;
   if (!qs.length) return <div className="card p-8 text-center text-slate-500">Chưa đủ từ cho dạng bài này.</div>;
@@ -247,28 +247,73 @@ function SpeakQ({ item, onAnswer }: { item: Item; onAnswer: (ok: boolean) => voi
     setOk(!!hit);
     onAnswer(!!hit);
   }
+  const selfCheck = !rec.supported || rec.serviceDown;
   return (
     <div className="card p-6 text-center">
       <p className="text-sm text-slate-500 mb-3">Đọc to từ này bằng tiếng Anh</p>
       <p className="text-3xl font-bold">{item.w}</p>
       <p className="text-slate-500 mb-3">{item.vi}</p>
       <button className="btn-ghost mb-5" onClick={() => speak(item.w)}>🔊 Nghe mẫu</button>
-      {!ok && (
-        <div>
-          <button onClick={rec.listening ? rec.stop : record}
-            className={`w-20 h-20 rounded-full text-3xl text-white shadow-lg transition ${rec.listening ? "bg-rose-500 animate-pulse" : "bg-indigo-600 hover:bg-indigo-700"}`}
-            aria-label={rec.listening ? "Dừng ghi âm" : "Bấm để nói"}>🎤</button>
-          <p className="text-sm text-slate-500 mt-2">{rec.listening ? "Đang nghe... (bấm để dừng)" : heard === null ? "Bấm micro rồi đọc từ" : "Bấm micro để thử lại"}</p>
-          {rec.error && <p className="text-sm text-rose-600 mt-2">{rec.error}</p>}
-          {heard === null && !skipped && (
-            <button className="text-sm text-slate-500 underline mt-4" onClick={() => { setSkipped(true); onAnswer(false); }}>Không dùng được micro? Bỏ qua câu này</button>
+      {selfCheck ? (
+        <SelfCheck text={item.w} note={rec.error || (rec.unsupportedBrowser
+          ? `Trình duyệt ${rec.unsupportedBrowser} không có dịch vụ nhận giọng nói, nên máy chưa tự chấm được. Hãy dùng Google Chrome hoặc Microsoft Edge để được chấm tự động.`
+          : "Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy dùng Google Chrome hoặc Microsoft Edge để được chấm tự động.")}
+          onAnswer={onAnswer} />
+      ) : (
+        <>
+          {!ok && (
+            <div>
+              <button onClick={rec.listening ? rec.stop : record}
+                className={`w-20 h-20 rounded-full text-3xl text-white shadow-lg transition ${rec.listening ? "bg-rose-500 animate-pulse" : "bg-indigo-600 hover:bg-indigo-700"}`}
+                aria-label={rec.listening ? "Dừng ghi âm" : "Bấm để nói"}>🎤</button>
+              <p className="text-sm text-slate-500 mt-2">{rec.listening ? "Đang nghe... nói xong bấm lại để dừng" : heard === null ? "Bấm micro rồi đọc từ" : "Bấm micro để thử lại"}</p>
+              {rec.error && <p className="text-sm text-rose-600 mt-2 text-left">{rec.error}</p>}
+              {heard === null && !skipped && (
+                <button className="text-sm text-slate-500 underline mt-4" onClick={() => { setSkipped(true); onAnswer(false); }}>Không dùng được micro? Bỏ qua câu này</button>
+              )}
+            </div>
+          )}
+          {heard !== null && (
+            <div className="text-left">
+              <Feedback ok={ok}>Máy nghe được: <b>&quot;{heard}&quot;</b>{!ok && <span className="block">Nghe mẫu rồi thử lại, hoặc bấm Tiếp tục.</span>}</Feedback>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+// When the browser cannot recognise speech: record yourself, listen back, compare with the model and grade yourself.
+export function SelfCheck({ text, note, onAnswer }: { text: string; note: string; onAnswer: (ok: boolean) => void }) {
+  const r = useRecorder();
+  const [graded, setGraded] = useState<boolean | null>(null);
+  return (
+    <div>
+      <p className="text-xs text-amber-800 bg-amber-50 rounded-lg p-2 mb-4 text-left">{note} Tạm thời bạn có thể ghi âm giọng mình, nghe lại và tự so với giọng mẫu.</p>
+      <button onClick={r.recording ? r.stop : r.start}
+        className={`w-20 h-20 rounded-full text-3xl text-white shadow-lg transition ${r.recording ? "bg-rose-500 animate-pulse" : "bg-indigo-600 hover:bg-indigo-700"}`}
+        aria-label={r.recording ? "Dừng ghi âm" : "Ghi âm"}>{r.recording ? "⏹" : "🎙"}</button>
+      <p className="text-sm text-slate-500 mt-2">{r.recording ? "Đang ghi âm... bấm để dừng" : r.url ? "Bấm để ghi âm lại" : "Bấm để ghi âm giọng bạn"}</p>
+      {r.error && <p className="text-sm text-rose-600 mt-2 text-left">{r.error}</p>}
+      {r.url && !r.recording && (
+        <div className="mt-4 space-y-3">
+          <div className="flex justify-center gap-2">
+            <button className="btn-ghost" onClick={() => new Audio(r.url!).play()}>▶ Nghe giọng bạn</button>
+            <button className="btn-ghost" onClick={() => speak(text)}>🔊 Nghe mẫu</button>
+          </div>
+          {graded === null ? (
+            <div className="flex gap-2">
+              <button className="btn-ghost flex-1" onClick={() => { setGraded(false); onAnswer(false); }}>Chưa giống</button>
+              <button className="btn-primary flex-1" onClick={() => { setGraded(true); onAnswer(true); }}>Mình đọc giống rồi</button>
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">Đã ghi nhận. Bạn có thể ghi âm lại để luyện thêm.</p>
           )}
         </div>
       )}
-      {heard !== null && (
-        <div className="text-left">
-          <Feedback ok={ok}>Máy nghe được: <b>&quot;{heard}&quot;</b>{!ok && <span className="block">Nghe mẫu rồi thử lại, hoặc bấm Tiếp tục.</span>}</Feedback>
-        </div>
+      {!r.url && graded === null && (
+        <button className="text-sm text-slate-500 underline mt-4 block mx-auto" onClick={() => { setGraded(false); onAnswer(false); }}>Bỏ qua câu này</button>
       )}
     </div>
   );
