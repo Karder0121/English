@@ -108,7 +108,7 @@ export default function Player({ lesson }: { lesson: Lesson }) {
 
   const header = (
     <div className="mb-4">
-      <Link href={`/luyen-nghe?cat=${lesson.cat}`} className="text-sm text-slate-500">← Danh sách bài</Link>
+      <Link href={`/luyen-tap/nghe?cat=${lesson.cat}`} className="text-sm text-slate-500">← Danh sách bài</Link>
       <div className="flex items-center gap-2 mt-1">
         <h1 className="text-xl font-bold">{lesson.title}</h1>
         <span className={`chip ${LEVEL_COLOR[lesson.level]}`}>{lesson.level}</span>
@@ -131,7 +131,7 @@ export default function Player({ lesson }: { lesson: Lesson }) {
           </p>
           <div className="flex flex-wrap gap-2 justify-center mt-5">
             <button className="btn-primary" onClick={restart}>{lesson.gen ? "Làm đề mới" : "Làm lại bài này"}</button>
-            <Link className="btn-ghost" href={`/luyen-nghe?cat=${lesson.cat}`}>Chọn bài khác</Link>
+            <Link className="btn-ghost" href={`/luyen-tap/nghe?cat=${lesson.cat}`}>Chọn bài khác</Link>
           </div>
         </div>
         <Transcript lines={lines} lesson={lesson} states={states} onPlayAll={playAll} />

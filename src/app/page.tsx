@@ -65,18 +65,10 @@ function Dashboard() {
         <Link href="/luyen-tap" className="card p-5 hover:border-indigo-300">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-2xl">✏️</span>
-            <h3 className="font-semibold">Luyện tập từ đã học</h3>
+            <h3 className="font-semibold">Luyện tập</h3>
             <span className="chip bg-emerald-100 text-emerald-700 ml-auto">Mới</span>
           </div>
-          <p className="text-sm text-slate-600">8 dạng bài với chính từ bạn vừa học: chọn nghĩa, nghe chép, viết, điền câu, nói, ghép cặp</p>
-        </Link>
-        <Link href="/luyen-nghe" className="card p-5 hover:border-indigo-300">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-2xl">🎧</span>
-            <h3 className="font-semibold">Luyện nghe chép chính tả</h3>
-            <span className="chip bg-emerald-100 text-emerald-700 ml-auto">Mới</span>
-          </div>
-          <p className="text-sm text-slate-600">Nghe từng câu rồi gõ lại: truyện ngắn, hội thoại, kiểu TOEIC, IELTS, số và đánh vần</p>
+          <p className="text-sm text-slate-600">Từ vựng, nghe chép chính tả, luyện nói và luyện viết, có AI chấm điểm</p>
         </Link>
         <Link href="/giao-tiep" className="card p-5 hover:border-indigo-300">
           <div className="flex items-center gap-2 mb-1">

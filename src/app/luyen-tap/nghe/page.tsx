@@ -32,7 +32,7 @@ function ListeningHome() {
       </p>
       <div className="flex gap-2 overflow-x-auto pb-2 mb-4 -mx-4 px-4">
         {CATEGORIES.map((c) => (
-          <button key={c.id} onClick={() => router.replace(`/luyen-nghe?cat=${c.id}`, { scroll: false })}
+          <button key={c.id} onClick={() => router.replace(`/luyen-tap/nghe?cat=${c.id}`, { scroll: false })}
             className={`shrink-0 rounded-xl px-3 py-2 text-sm font-semibold border ${cat === c.id ? "bg-indigo-600 text-white border-indigo-600" : "bg-white border-slate-300 text-slate-700"}`}>
             {c.icon} {c.title}
           </button>
@@ -43,7 +43,7 @@ function ListeningHome() {
         {lessons.map((l, i) => {
           const b = best(l.id);
           return (
-            <Link key={l.id} href={`/luyen-nghe/${l.id}`} className="card px-4 py-3 flex items-center gap-3 hover:border-indigo-300">
+            <Link key={l.id} href={`/luyen-tap/nghe/${l.id}`} className="card px-4 py-3 flex items-center gap-3 hover:border-indigo-300">
               <span className="text-slate-400 font-mono text-sm w-6">{i + 1}.</span>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">

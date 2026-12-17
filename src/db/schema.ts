@@ -124,3 +124,18 @@ export const listeningProgress = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.lessonId] })],
 );
+
+// Speaking / writing attempts (also used to cap AI grading per day)
+export const skillAttempt = sqliteTable(
+  "skill_attempt",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull(), // write | speak | read
+    taskId: text("task_id").notNull(),
+    score: integer("score").notNull(), // 0..100
+    ai: integer("ai", { mode: "boolean" }).notNull().default(false),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [index("sa_user_idx").on(t.userId, t.createdAt)],
+);

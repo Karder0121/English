@@ -138,7 +138,7 @@ export default function Learn() {
           <p className="text-slate-600 mb-6">Bạn đã ôn hết từ đến hạn và đủ từ mới hôm nay.</p>
         )}
         <div className="flex flex-col gap-2">
-          {done.count > 0 && <Link href="/luyen-tap?mode=today" className="btn-primary">✏️ Làm bài tập với từ vừa học</Link>}
+          {done.count > 0 && <Link href="/luyen-tap/tu-vung?mode=today" className="btn-primary">✏️ Làm bài tập với từ vừa học</Link>}
           <button className={done.count > 0 ? "btn-ghost" : "btn-primary"} onClick={() => start(true)}>Học thêm 10 từ mới</button>
           <button className="btn-ghost" onClick={() => { setQueue(null); me.reload(); }}>Về màn hình học</button>
         </div>

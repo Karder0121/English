@@ -7,9 +7,8 @@ const LINKS = [
   { href: "/", label: "Trang chủ", icon: "🏠" },
   { href: "/learn", label: "Học từ", icon: "🧠" },
   { href: "/luyen-tap", label: "Luyện tập", icon: "✏️" },
-  { href: "/luyen-nghe", label: "Luyện nghe", icon: "🎧" },
   { href: "/giao-tiep", label: "Giao tiếp", icon: "💬" },
-  { href: "/vocab", label: "Từ vựng", icon: "📚", desktopOnly: true },
+  { href: "/vocab", label: "Từ vựng", icon: "📚" },
   { href: "/progress", label: "Tiến độ", icon: "📈" },
   { href: "/placement", label: "Test", icon: "📝", desktopOnly: true },
 ];
