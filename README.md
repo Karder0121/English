@@ -11,7 +11,7 @@ Website học từ vựng tiếng Anh theo trình độ CEFR (A1–C2): bài tes
 - CEFR-J Wordlist v1.5 – Tono Laboratory, Tokyo University of Foreign Studies (miễn phí cho mục đích nghiên cứu và thương mại, cần ghi nguồn). https://github.com/openlanguageprofiles/olp-en-cefrj
 - Octanove Vocabulary Profile C1/C2 v1.0 – CC BY-SA 4.0
 - Định nghĩa, phiên âm, ví dụ, audio: Wiktionary qua Free Dictionary API (https://dictionaryapi.dev), CC BY-SA
-- Nghĩa tiếng Việt: biên soạn cho Lexi (`data-src/vi_*.txt`), hiện có cho toàn bộ A1 và A2
+- Nghĩa tiếng Việt: biên soạn cho Lexi (`data-src/vi_*.txt`), có cho toàn bộ 8.648 từ (A1–C2)
 - Bài test đầu vào: phương pháp Yes/No (X_Lex/Y_Lex, Paul Meara) + câu hỏi ngữ pháp tự soạn theo CEFR
 
 ## Chạy trên máy
