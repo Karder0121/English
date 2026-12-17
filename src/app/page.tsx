@@ -62,7 +62,14 @@ function Dashboard() {
         )}
       </div>
       <div className="grid md:grid-cols-3 gap-3">
-        <Soon icon="💬" title="Giao tiếp" text="Mẫu câu, luyện phản xạ nói theo chủ đề đời thường" />
+        <Link href="/giao-tiep" className="card p-5 hover:border-indigo-300">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-2xl">💬</span>
+            <h3 className="font-semibold">Giao tiếp</h3>
+            <span className="chip bg-emerald-100 text-emerald-700 ml-auto">Mới</span>
+          </div>
+          <p className="text-sm text-slate-600">8 chủ đề đời thường: mẫu câu, hội thoại, luyện nghe, nói, đọc, viết</p>
+        </Link>
         <Soon icon="🎯" title="IELTS · TOEIC" text="Luyện đề đúng định dạng, có chấm điểm" />
         <Soon icon="🎮" title="Game ôn tập" text="Ghép từ, nghe chép chính tả, xếp câu, bảng xếp hạng" />
       </div>
@@ -85,9 +92,10 @@ function Landing() {
           <Link href="/vocab" className="btn-ghost text-lg px-6 py-3">Xem kho từ vựng</Link>
         </div>
       </section>
-      <section className="grid md:grid-cols-3 gap-4">
+      <section className="grid md:grid-cols-2 gap-4">
         <Feature icon="📝" title="Test trình độ đầu vào" text="Đánh giá từ vựng và ngữ pháp, xếp bạn vào trình độ A1–C2." />
         <Feature icon="🧠" title="Nhớ lâu với SM-2" text="Thuật toán lặp lại ngắt quãng nhắc bạn ôn đúng lúc sắp quên." />
+        <Feature icon="💬" title="Giao tiếp đời thường" text="8 tình huống thực tế, luyện phản xạ nói bằng giọng nói và chấm tự động." />
         <Feature icon="🔊" title="Phát âm và ví dụ" text="Nghe phát âm, xem phiên âm IPA, định nghĩa và câu ví dụ cho từng từ." />
       </section>
       <section className="card p-5 text-sm text-slate-600">

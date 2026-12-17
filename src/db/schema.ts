@@ -90,3 +90,17 @@ export const dailyStat = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.day] })],
 );
+
+// Best score per user, conversation topic and activity
+export const conversationProgress = sqliteTable(
+  "conversation_progress",
+  {
+    userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    topicId: text("topic_id").notNull(),
+    activity: text("activity").notNull(),
+    best: integer("best").notNull().default(0), // 0..100
+    attempts: integer("attempts").notNull().default(0),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.topicId, t.activity] })],
+);
