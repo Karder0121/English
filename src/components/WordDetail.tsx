@@ -25,15 +25,7 @@ export default function WordDetail({ word, showVi = true }: { word: WordData; sh
       <div className="flex items-center gap-3 flex-wrap">
         <h2 className="text-3xl font-bold">{word.w}</h2>
         <SpeakButton text={word.w} />
-        {entry?.audio && (
-          <button
-            type="button"
-            className="text-xs text-indigo-600 underline"
-            onClick={(e) => { e.stopPropagation(); new Audio(entry.audio).play(); }}
-          >
-            nghe giọng thật
-          </button>
-        )}
+        {entry?.audio && <span className="text-xs text-emerald-600">giọng người thật</span>}
       </div>
       <div className="flex items-center gap-2 mt-1 text-sm text-slate-500 flex-wrap">
         {entry?.phonetic && <span className="font-mono">{entry.phonetic}</span>}

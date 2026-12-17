@@ -27,7 +27,7 @@ export async function lookup(word: string): Promise<DictEntry | null> {
     const phonetics = data.flatMap((e) => e.phonetics ?? []);
     const entry: DictEntry = {
       phonetic: data.find((e) => e.phonetic)?.phonetic ?? phonetics.find((p) => p.text)?.text,
-      audio: phonetics.find((p) => p.audio?.includes("-us"))?.audio || phonetics.find((p) => p.audio)?.audio || undefined,
+      audio: phonetics.find((p) => p.audio?.includes("-us"))?.audio || phonetics.find((p) => p.audio?.includes("-uk"))?.audio || phonetics.find((p) => p.audio)?.audio || undefined,
       senses: data
         .flatMap((e) => e.meanings ?? [])
         .flatMap((m) => m.definitions.slice(0, 2).map((d) => ({ pos: m.partOfSpeech, def: d.definition, example: d.example })))
