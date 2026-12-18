@@ -14,6 +14,7 @@ export default function ExamList({ skill, base }: { skill: ExamSet["skill"]; bas
     <div className="space-y-5">
       {groups.map(([exam, label]) => {
         const sets = EXAMS.filter((e) => e.skill === skill && e.exam === exam);
+        if (exam === "general") sets.sort((a, b) => a.part.localeCompare(b.part));
         if (!sets.length) return null;
         return (
           <div key={exam}>

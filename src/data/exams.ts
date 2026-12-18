@@ -44,6 +44,8 @@ const P2 = (question: string, opts: [string, string, string], answer: number, ex
 
 import { READING_MORE } from "./exams_reading";
 import { LISTENING_MORE } from "./exams_listening";
+import { READING_MORE2 } from "./exams_reading2";
+import { LISTENING_MORE2 } from "./exams_listening2";
 
 export const EXAMS: ExamSet[] = [
   /* ===================== TOEIC ===================== */
@@ -322,6 +324,8 @@ Sleep also plays a role. During sleep, the brain appears to replay and organise 
   },
   ...READING_MORE,
   ...LISTENING_MORE,
+  ...READING_MORE2,
+  ...LISTENING_MORE2,
 ];
 
 export const getExam = (id: string) => EXAMS.find((e) => e.id === id);
