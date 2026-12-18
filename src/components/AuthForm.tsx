@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn, signUp } from "@/lib/auth-client";
 
-export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
+export default function AuthForm({ mode, resetEnabled = false }: { mode: "login" | "signup"; resetEnabled?: boolean }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -58,7 +58,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
         />
         {error && <p className="text-sm text-rose-600">{error}</p>}
-        {mode === "login" && (
+        {mode === "login" && resetEnabled && (
           <p className="text-right text-sm"><Link href="/quen-mat-khau" className="text-indigo-600">Quên mật khẩu?</Link></p>
         )}
         {mode === "signup" && (
