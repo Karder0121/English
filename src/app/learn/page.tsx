@@ -4,7 +4,7 @@ import Link from "next/link";
 import { api, useApi } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { speak } from "@/lib/speech";
-import { LEVEL_COLOR, LEVEL_DESC, MAIN_TOPICS, TOPIC_VI } from "@/lib/labels";
+import { LEVEL_COLOR, LEVEL_DESC, LISTS_VI, MAIN_TOPICS, TOPIC_VI } from "@/lib/labels";
 import WordDetail, { SpeakButton, WordData } from "@/components/WordDetail";
 import LoginPrompt from "@/components/LoginPrompt";
 
@@ -111,7 +111,8 @@ export default function Learn() {
             <p className="text-sm font-semibold mb-2">Chủ đề (tùy chọn)</p>
             <select className="input" value={topic} onChange={(e) => setTopic(e.target.value)}>
               <option value="">Tất cả chủ đề</option>
-              {MAIN_TOPICS.map((t) => <option key={t} value={t}>{TOPIC_VI[t]}</option>)}
+              <optgroup label="Danh sách từ theo mục tiêu">{Object.entries(LISTS_VI).map(([k, v]) => <option key={k} value={`list:${k}`}>{v}</option>)}</optgroup>
+              <optgroup label="Chủ đề">{MAIN_TOPICS.map((t) => <option key={t} value={t}>{TOPIC_VI[t]}</option>)}</optgroup>
             </select>
           </div>
           <DailyGoal value={m?.profile.dailyNew ?? 10} onSaved={me.reload} />

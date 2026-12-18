@@ -14,16 +14,23 @@ export const LEVEL_DESC: Record<string, string> = {
   A1: "Mới bắt đầu", A2: "Sơ cấp", B1: "Trung cấp", B2: "Trung cao cấp", C1: "Cao cấp", C2: "Thành thạo",
 };
 
+// Lexi topics (hand-tagged, see data-src/topics) and standard word lists (NGSL family, CC BY-SA 4.0).
 export const TOPIC_VI: Record<string, string> = {
-  "Personal identification": "Thông tin cá nhân", "Free time, entertainment": "Giải trí", "Work and Jobs": "Công việc",
-  Education: "Giáo dục", Shopping: "Mua sắm", "Objects and rooms": "Đồ vật và phòng ốc",
-  "House and home, environment": "Nhà cửa, môi trường", "News, lifestyles and current affairs": "Tin tức, lối sống",
-  "Food and drink": "Ăn uống", "Things in the town, shops and shopping": "Thành phố, cửa hàng", Travel: "Du lịch",
-  "Travel and services vocab": "Du lịch và dịch vụ", "Health and body care": "Sức khỏe, cơ thể",
-  "Hobbies and pastimes": "Sở thích", "Relations with other people": "Quan hệ xã hội", Services: "Dịch vụ",
-  "Leisure activities": "Hoạt động thư giãn", "Family life": "Gia đình", "Nationalities and countries": "Quốc gia",
-  Clothes: "Quần áo", Media: "Truyền thông", "Books and literature": "Sách, văn học", Weather: "Thời tiết",
-  "Daily life": "Cuộc sống hằng ngày", Language: "Ngôn ngữ", Arts: "Nghệ thuật", Places: "Địa điểm",
-  "Ways of travelling": "Phương tiện đi lại", "Personal information": "Thông tin cá nhân",
+  people: "Con người, tính cách", feel: "Cảm xúc, thái độ", family: "Gia đình, các mối quan hệ", body: "Cơ thể, sức khỏe, y tế",
+  food: "Ăn uống, nấu nướng", home: "Nhà cửa, đồ dùng", clothes: "Quần áo, thời trang", daily: "Sinh hoạt hằng ngày",
+  shop: "Mua sắm, tiêu dùng", money: "Tiền bạc, tài chính, ngân hàng", work: "Công việc, nghề nghiệp", biz: "Kinh doanh, công ty, kinh tế",
+  edu: "Giáo dục, học tập", lang: "Ngôn ngữ, giao tiếp", think: "Tư duy, ý kiến, tranh luận", tech: "Công nghệ, máy tính, internet",
+  sci: "Khoa học, nghiên cứu", nature: "Thiên nhiên, động thực vật", env: "Môi trường, thời tiết, khí hậu", city: "Thành phố, địa điểm, xây dựng",
+  transport: "Giao thông, phương tiện", travel: "Du lịch, khách sạn", sport: "Thể thao, vận động", leisure: "Giải trí, sở thích",
+  arts: "Nghệ thuật, âm nhạc, văn học, phim", media: "Truyền thông, tin tức, quảng cáo", gov: "Chính trị, chính phủ, quân sự", law: "Pháp luật, tội phạm",
+  society: "Xã hội, văn hóa, tôn giáo", time: "Thời gian, số đếm, đo lường", desc: "Mô tả: hình dáng, màu sắc, tính chất",
 };
-export const MAIN_TOPICS = Object.keys(TOPIC_VI).filter((t) => t !== "Personal information");
+export const MAIN_TOPICS = Object.keys(TOPIC_VI);
+export const LISTS_VI: Record<string, string> = {
+  ngsl: "NGSL: 2.800 từ cốt lõi hay gặp nhất", tsl: "TOEIC: 1.250 từ hay gặp trong đề TOEIC", nawl: "IELTS học thuật: 960 từ (NAWL)",
+  bsl: "Kinh doanh: 1.740 từ (Business Service List)",
+};
+// "list:tsl" style filter values select a word list, anything else a topic.
+export function matchFilter(w: { topics: string[]; lists?: string[] }, f: string) {
+  return f.startsWith("list:") ? !!w.lists?.includes(f.slice(5)) : w.topics.includes(f);
+}

@@ -77,12 +77,12 @@ function Dashboard() {
           </div>
           <p className="text-sm text-slate-600">8 chủ đề đời thường: mẫu câu, hội thoại, luyện nghe, nói, đọc, viết</p>
         </Link>
-        <Link href="/vocab" className="card p-5 hover:border-indigo-300">
+        <Link href="/luyen-tap/dich" className="card p-5 hover:border-indigo-300">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-2xl">📚</span>
-            <h3 className="font-semibold">Kho từ vựng</h3>
+            <span className="text-2xl">🔁</span>
+            <h3 className="font-semibold">Luyện dịch</h3>
           </div>
-          <p className="text-sm text-slate-600">8.648 từ từ A1 đến C2, có nghĩa tiếng Việt, phát âm và ví dụ</p>
+          <p className="text-sm text-slate-600">Dịch từ và câu Anh ⇄ Việt, câu sai tự quay lại để ôn</p>
         </Link>
         <Soon icon="🎮" title="Game ôn tập" text="Ghép từ, nghe chép chính tả, xếp câu, bảng xếp hạng" />
       </div>
@@ -98,11 +98,11 @@ function Landing() {
           Học từ vựng tiếng Anh <span className="text-indigo-600">mỗi ngày</span>, đúng trình độ của bạn
         </h1>
         <p className="text-lg text-slate-600 mb-6">
-          Test đầu vào miễn phí, 8.600+ từ theo khung CEFR từ nguồn học thuật uy tín, flashcard lặp lại ngắt quãng giúp nhớ lâu.
+          Test đầu vào miễn phí, gần 10.000 từ theo khung CEFR từ nguồn học thuật uy tín, flashcard lặp lại ngắt quãng giúp nhớ lâu.
         </p>
         <div className="flex gap-3 justify-center flex-wrap">
           <Link href="/signup" className="btn-primary text-lg px-6 py-3">Bắt đầu miễn phí</Link>
-          <Link href="/vocab" className="btn-ghost text-lg px-6 py-3">Xem kho từ vựng</Link>
+          <Link href="/login" className="btn-ghost text-lg px-6 py-3">Đăng nhập</Link>
         </div>
       </section>
       <section className="grid md:grid-cols-2 gap-4">

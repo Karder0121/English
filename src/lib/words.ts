@@ -10,6 +10,7 @@ export type Word = {
   pos: string[];
   level: Level;
   topics: string[];
+  lists?: string[];
   vi?: string;
 };
 

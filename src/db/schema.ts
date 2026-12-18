@@ -139,3 +139,19 @@ export const skillAttempt = sqliteTable(
   },
   (t) => [index("sa_user_idx").on(t.userId, t.createdAt)],
 );
+
+// Spaced review of translation practice items ("s<id><dir>" for sentences, "w<id><dir>" for words; dir = ev | ve)
+export const transProgress = sqliteTable(
+  "trans_progress",
+  {
+    userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+    itemKey: text("item_key").notNull(),
+    ease: real("ease").notNull().default(2.5),
+    interval: integer("interval").notNull().default(0),
+    reps: integer("reps").notNull().default(0),
+    lapses: integer("lapses").notNull().default(0),
+    due: integer("due", { mode: "timestamp_ms" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.itemKey] }), index("tp_due_idx").on(t.userId, t.due)],
+);

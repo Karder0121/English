@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
+      { source: "/vocab", destination: "/luyen-tap/dich", permanent: false },
+      { source: "/giao-tiep/cau", destination: "/giao-tiep", permanent: false },
       { source: "/luyen-nghe", destination: "/luyen-tap/nghe", permanent: true },
       { source: "/luyen-nghe/:id", destination: "/luyen-tap/nghe/:id", permanent: true },
     ];

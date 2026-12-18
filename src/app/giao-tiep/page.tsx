@@ -17,13 +17,6 @@ export default function Conversation() {
       <p className="text-slate-500 text-sm mb-5">
         Học mẫu câu theo tình huống đời thường, nghe hội thoại mẫu rồi luyện đủ 4 kỹ năng: nghe, nói, đọc, viết.
       </p>
-      <Link href="/giao-tiep/cau" className="card p-5 mb-4 flex gap-4 items-center hover:border-indigo-300 border-indigo-200 bg-indigo-50/40">
-        <div className="text-4xl">🗂️</div>
-        <div>
-          <h2 className="font-semibold">Kho câu giao tiếp: hơn 5.000 câu dài có bản dịch</h2>
-          <p className="text-sm text-slate-600">Câu hoàn chỉnh theo 12 chủ đề đời sống, nghe được, lọc theo độ dài, có chế độ tự kiểm tra.</p>
-        </div>
-      </Link>
       <div className="grid sm:grid-cols-2 gap-3">
         {TOPICS.map((t) => {
           const d = done(t.id);

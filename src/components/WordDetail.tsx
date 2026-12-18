@@ -5,7 +5,7 @@ import { useApi } from "@/lib/api";
 import { speak } from "@/lib/speech";
 import { LEVEL_COLOR, POS_VI } from "@/lib/labels";
 
-export type WordData = { id: number; w: string; alt: string[]; pos: string[]; level: string; topics: string[]; vi?: string };
+export type WordData = { id: number; w: string; alt: string[]; pos: string[]; level: string; topics: string[]; lists?: string[]; vi?: string };
 
 export function SpeakButton({ text, className = "" }: { text: string; className?: string }) {
   return (

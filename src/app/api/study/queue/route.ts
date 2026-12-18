@@ -1,3 +1,4 @@
+import { matchFilter } from "@/lib/labels";
 import { db } from "@/db";
 import { wordProgress, dailyStat } from "@/db/schema";
 import { getUser, getOrCreateProfile, unauthorized } from "@/lib/session";
@@ -34,7 +35,7 @@ export async function GET(req: Request) {
     const start = levelIndex(wantLevel ?? p.level);
     for (let i = start; i < LEVELS.length && fresh.length < newLeft; i++) {
       const pool = WORDS.filter(
-        (w) => w.level === LEVELS[i] && !seen.has(w.id) && (!topic || w.topics.includes(topic)),
+        (w) => w.level === LEVELS[i] && !seen.has(w.id) && (!topic || matchFilter(w, topic)),
       );
       // words with a Vietnamese meaning first
       pool.sort((a, b) => Number(!!b.vi) - Number(!!a.vi));
