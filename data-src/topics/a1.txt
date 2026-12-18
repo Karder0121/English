@@ -1,0 +1,22 @@
+# format: code: word, word, ...   (Lexi topic tags, written by hand)
+time: a.m., p.m., afternoon, ago, already, April, August, autumn, before, after, day, December, early, evening, February, Friday, future, hour, January, July, June, late, later, March, minute, moment, Monday, month, morning, night, November, o'clock, October, once, past, period, quarter, Saturday, second, September, soon, spring, summer, Sunday, Thursday, time, today, tomorrow, tonight, Tuesday, until, Wednesday, week, weekend, winter, year, yesterday, always, never, often, usually, everyday, eight, eighteen, eighty, eleven, fifteen, fifty, five, forty, four, fourteen, half, nine, nineteen, ninety, one, seven, seventeen, seventy, six, sixteen, sixty, ten, thirteen, thirty, three, twelve, twenty, two, first, sum, pair, good morning, good afternoon, good night
+feel: afraid, angry, boring, excited, exciting, feel, feeling, glad, happy, hope, interested, interesting, lonely, love, sad, sorry, surprise, tired, worry, wonderful, terrible, fun, funny, lucky, like, enjoy, dream, wish, hurt, cry, laugh, smile, pleasure, mind, bored
+people: beautiful, clever, cute, fat, handsome, kind, lazy, polite, pretty, rude, shy, smart, strict, strong, tall, thin, ugly, young, old, careful, rich, poor, famous, people, self, personal, last name, introduce, greet, hello, hi, bye, welcome, excuse, pardon, please, thank, thanks, dear
+family: daddy, mommy, each other, together, share, kiss, meet, visit, join, friend, love
+nature: animal, bear, bird, butterfly, cat, cow, dog, flower, frog, horse, lion, lily, monkey, mouse, pig, rabbit, rat, rose, sheep, snake, tiger, moon, stone, fire, grow, dig, bone
+env: cloudy, foggy, rainy, snowy, sunny, hot, cool, warm, dry, blow, bright, dark
+desc: big, small, large, little, long, short, high, heavy, thick, thin, tight, straight, full, empty, round, circle, line, brown, red, pink, gold, blank, broken, clean, dirty, new, old, fast, slow, quiet, hot, sweet, nice, lovely, good, bad, fine, great, excellent, super, top, bottom, middle, side, front, left, right, different, same, strange, special, real, true, false, correct, wrong, easy, difficult, hard, important, expensive, free, delicious, ugly, ideal
+body: breathe, sick, healthy, hungry, awake, sleep, wake, eat, hurt, sight, bone, hear, see, touch
+edu: answer, ask, collect, describe, discuss, draw, elementary, example, focus, form, guess, idea, learn, listen, read, repeat, result, rule, section, skill, solve, spell, survey, teach, topic, type, underline, write, choose, contest, correct, difference, explain, test, code
+lang: conversation, say, speak, talk, tell, ask, answer, spell, word, mean, foreign, describe, introduce, greet
+daily: wake, sleep, eat, wear, clean, carry, bring, buy, sell, borrow, spend, use, open, close, closed, put, pick, hold, push, keep, wait, hurry, start, finish, stop, begin, end, leave, arrive, come, go, live, living, life, help, cook, wash, everyday, busy
+sport: kick, catch, throw, win, contest, stand, sit, step, run, jump
+leisure: sing, draw, play, celebrate, merry, party, ghost, ribbon, luck, game, fun, hobby, collect
+shop: buy, sell, expensive, spend, borrow, pay, price, change
+think: agree, believe, choose, forget, guess, idea, imagine, know, mean, mind, reason, remember, suggestion, think, understand, wonder, memory, matter, sure
+city: site, spot, building, build, near, outside, inside, around, behind, beside, between, under, above, below
+society: peace, pray, social, kill, fair, role, celebrate, foreign
+clothes: clothes, wear, ribbon, pair
+work: busy, job, successful, skill, role, help
+tech: IT, code, site, type
+transport: tube, arrive, leave, move, turn, straight

@@ -1,6 +1,7 @@
 "use client";
 import { useDictionary } from "@/lib/dictionary";
 import { useTranslations } from "@/lib/translate";
+import { useApi } from "@/lib/api";
 import { speak } from "@/lib/speech";
 import { LEVEL_COLOR, POS_VI } from "@/lib/labels";
 
@@ -57,6 +58,7 @@ export default function WordDetail({ word, showVi = true }: { word: WordData; sh
         ))}
         {!loading && !entry && <p className="text-sm text-slate-400">Chưa có định nghĩa tiếng Anh cho từ này.</p>}
       </div>
+      <Examples word={word.w} />
       {entry && <p className="text-[11px] text-slate-400 mt-4">Định nghĩa: Wiktionary qua Free Dictionary API (CC BY-SA). Bản dịch tiếng Việt của định nghĩa và ví dụ là dịch máy (MyMemory), chỉ để tham khảo.</p>}
     </div>
   );
@@ -66,4 +68,24 @@ function Vi({ text, loading }: { text?: string; loading: boolean }) {
   if (text) return <span className="block text-indigo-700/80 text-[13px]">→ {text}</span>;
   if (loading) return <span className="block text-slate-300 text-[13px]">đang dịch...</span>;
   return null;
+}
+
+function Examples({ word }: { word: string }) {
+  const { data } = useApi<{ items: [string, string][] }>(`/api/examples?w=${encodeURIComponent(word)}`);
+  if (!data?.items.length) return null;
+  return (
+    <div className="mt-4 rounded-xl bg-slate-50 p-3">
+      <p className="text-xs font-semibold text-slate-500 mb-2">Câu ví dụ có bản dịch</p>
+      <ul className="space-y-2 text-sm">
+        {data.items.map(([en, vi]) => (
+          <li key={en}>
+            <span className="text-slate-800">{en}</span>
+            <button type="button" className="ml-1" aria-label="Đọc câu" onClick={(e) => { e.stopPropagation(); speak(en); }}>🔈</button>
+            <span className="block text-indigo-700/80 text-[13px]">→ {vi}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-[11px] text-slate-400 mt-2">Nguồn: Tatoeba (CC BY 2.0 FR), bản dịch do người thật dịch.</p>
+    </div>
+  );
 }
