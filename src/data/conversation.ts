@@ -1,3 +1,4 @@
+import { ADV_TOPICS } from "./conversation_adv";
 // Communication topics for the "Giao tiếp" section. All content written originally for Lexi.
 export type Phrase = { en: string; vi: string; note?: string };
 export type Line = { s: "A" | "B"; en: string; vi: string };
@@ -7,7 +8,7 @@ export type Topic = {
   id: string;
   title: string;
   icon: string;
-  level: "A1" | "A2" | "B1";
+  level: "A1" | "A2" | "B1" | "B2" | "C1";
   intro: string;
   phrases: Phrase[];
   dialogue: { title: string; a: string; b: string; lines: Line[] };
@@ -432,6 +433,7 @@ export const TOPICS: Topic[] = [
       { situation: "Sóng điện thoại yếu, bạn không nghe rõ.", ask: "...so I'll meet you at the... *rè rè*", answers: ["sorry the line is bad i can't hear you", "i can't hear you", "sorry i can't hear you", "the line is bad"], hint: "Sorry, the line is bad. I can't hear you." },
     ],
   },
+  ...ADV_TOPICS,
 ];
 
 export const getTopic = (id: string) => TOPICS.find((t) => t.id === id);
