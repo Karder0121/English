@@ -12,5 +12,6 @@ export async function GET() {
   } catch (e) {
     dbStatus = String((e as Error)?.cause ?? (e as Error).message).slice(0, 300);
   }
-  return Response.json({ missingSettings: names, db: dbStatus, vercelEnv: process.env.VERCEL_ENV ?? null, commit: (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) });
+  const optionalMissing = ["ANTHROPIC_API_KEY", "RESEND_API_KEY", "EMAIL_FROM"].filter((k) => !process.env[k]);
+  return Response.json({ missingSettings: names, optionalMissing, db: dbStatus, vercelEnv: process.env.VERCEL_ENV ?? null, commit: (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) });
 }

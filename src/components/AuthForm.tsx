@@ -58,6 +58,14 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
         />
         {error && <p className="text-sm text-rose-600">{error}</p>}
+        {mode === "login" && (
+          <p className="text-right text-sm"><Link href="/quen-mat-khau" className="text-indigo-600">Quên mật khẩu?</Link></p>
+        )}
+        {mode === "signup" && (
+          <p className="text-xs text-slate-500">
+            Khi đăng ký, bạn đồng ý với <Link href="/chinh-sach" className="text-indigo-600">Điều khoản và Chính sách bảo mật</Link> của Lexi.
+          </p>
+        )}
         <button className="btn-primary w-full" disabled={busy}>
           {busy ? "Đang xử lý..." : mode === "signup" ? "Đăng ký" : "Đăng nhập"}
         </button>
