@@ -24,7 +24,7 @@ export type Item = ChoiceItem | GapItem;
 export type ExamSet = {
   id: string;
   exam: "toeic" | "ielts" | "general";
-  skill: "listening" | "reading";
+  skill: "listening" | "reading" | "grammar";
   part: string;         // e.g. "Part 5"
   title: string;
   vi: string;           // instructions in Vietnamese
@@ -46,6 +46,7 @@ import { READING_MORE } from "./reading-1";
 import { LISTENING_MORE } from "./listening-1";
 import { READING_MORE2 } from "./reading-2";
 import { LISTENING_MORE2 } from "./listening-2";
+import { GRAMMAR_SETS } from "../grammar";
 
 export const EXAMS: ExamSet[] = [
   /* ===================== TOEIC ===================== */
@@ -326,6 +327,7 @@ Sleep also plays a role. During sleep, the brain appears to replay and organise 
   ...LISTENING_MORE,
   ...READING_MORE2,
   ...LISTENING_MORE2,
+  ...GRAMMAR_SETS,
 ];
 
 export const getExam = (id: string) => EXAMS.find((e) => e.id === id);

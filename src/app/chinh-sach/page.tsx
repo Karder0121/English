@@ -13,7 +13,7 @@ export default function Page() {
 
       <section>
         <h2 className="font-semibold text-slate-900 mb-1">1. Lexi là gì</h2>
-        <p>Lexi là website học tiếng Anh miễn phí do The Forum Center (forumflashstudy.com) vận hành. Khi tạo tài khoản và sử dụng Lexi, bạn đồng ý với các điều khoản dưới đây.</p>
+        <p>Lexi là website học tiếng Anh miễn phí do <b>Dương Hải</b> vận hành. Khi tạo tài khoản và sử dụng Lexi, bạn đồng ý với các điều khoản dưới đây.</p>
       </section>
 
       <section>
@@ -46,7 +46,7 @@ export default function Page() {
 
       <section>
         <h2 className="font-semibold text-slate-900 mb-1">5. Lưu trữ và quyền của bạn</h2>
-        <p>Dữ liệu được lưu trong thời gian bạn còn dùng tài khoản. Bạn có quyền xem, sửa hoặc yêu cầu xóa tài khoản và toàn bộ dữ liệu học. Hãy liên hệ The Forum Center qua forumflashstudy.com, Lexi sẽ xóa trong vòng 7 ngày làm việc.</p>
+        <p>Dữ liệu được lưu trong thời gian bạn còn dùng tài khoản. Bạn có quyền xem, sửa hoặc yêu cầu xóa tài khoản và toàn bộ dữ liệu học. Hãy liên hệ người vận hành Lexi (Dương Hải) qua forumflashstudy.com, Lexi sẽ xóa trong vòng 7 ngày làm việc.</p>
         <p className="mt-2">Người dưới 16 tuổi nên sử dụng Lexi khi có sự đồng ý và hướng dẫn của cha mẹ hoặc người giám hộ.</p>
       </section>
 

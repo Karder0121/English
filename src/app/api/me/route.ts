@@ -3,6 +3,7 @@ import { wordProgress, dailyStat } from "@/db/schema";
 import { getUser, getOrCreateProfile, unauthorized } from "@/lib/session";
 import { and, eq, lte, sql } from "drizzle-orm";
 import { dayKey, addDays } from "@/lib/day";
+import { buildPlan } from "@/lib/plan";
 
 export async function GET() {
   const user = await getUser();
@@ -19,6 +20,7 @@ export async function GET() {
   const today = dayKey();
   const t = (await db.select().from(dailyStat).where(and(eq(dailyStat.userId, user.id), eq(dailyStat.day, today))))[0];
   // streak is only alive if the learner studied today or yesterday
+  const plan = await buildPlan(user.id, p.level ?? "A1", { due: Number(due), newToday: t?.newWords ?? 0, dailyNew: p.dailyNew });
   const alive = p.lastStudyDay === today || p.lastStudyDay === addDays(today, -1);
   return Response.json({
     user: { name: user.name, email: user.email },
@@ -26,5 +28,6 @@ export async function GET() {
     due,
     learned,
     today: { reviews: t?.reviews ?? 0, newWords: t?.newWords ?? 0, xp: t?.xp ?? 0 },
+    plan,
   });
 }

@@ -10,6 +10,7 @@ type Me = {
   due: number;
   learned: number;
   today: { newWords: number; reviews: number; xp: number };
+  plan: { key: string; icon: string; label: string; title: string; href: string; done: boolean }[];
 };
 
 export default function Home() {
@@ -34,6 +35,27 @@ function Dashboard() {
         </div>
         <p className="text-sm opacity-90 mb-4">Mục tiêu từ mới: {m.today.newWords}/{m.profile.dailyNew}</p>
         <Link href="/learn" className="btn bg-white text-indigo-700 hover:bg-indigo-50">Học ngay →</Link>
+      </div>
+      <div className="card p-5">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="font-semibold">📅 Hôm nay học gì</h2>
+          <span className="text-sm text-slate-500">{m.plan.filter((x) => x.done).length}/{m.plan.length} xong</span>
+        </div>
+        <ol className="space-y-2">
+          {m.plan.map((x) => (
+            <li key={x.key}>
+              <Link href={x.href} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 hover:border-indigo-300 ${x.done ? "bg-emerald-50 border-emerald-200" : "border-slate-200"}`}>
+                <span className="text-xl">{x.done ? "✅" : x.icon}</span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-xs text-slate-500">{x.label}</span>
+                  <span className={`block font-medium line-clamp-2 ${x.done ? "text-slate-500" : ""}`}>{x.title}</span>
+                </span>
+                <span className="text-indigo-600 text-sm">{x.done ? "Ôn lại" : "Bắt đầu →"}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        {!m.profile.level && <p className="text-xs text-slate-500 mt-3">Lộ trình đang theo mức A1. Làm test trình độ để Lexi chọn bài vừa sức hơn.</p>}
       </div>
       <div className="grid grid-cols-3 gap-3">
         <Tile n={`${m.profile.streak}🔥`} label="Chuỗi ngày" />

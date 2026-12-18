@@ -7,7 +7,7 @@ import { useSession } from "@/lib/auth-client";
 import { speakTTS, stopSpeaking } from "@/lib/speech";
 
 const VOICE: Record<Line["s"], number> = { A: 0, B: 1, N: 0 };
-const norm = (s: string) => s.toLowerCase().replace(/[£$,.]/g, "").replace(/\s+/g, " ").trim();
+const norm = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[£$,.!?]/g, "").replace(/\s+/g, " ").trim();
 
 function isRight(item: Item, a: number | string | undefined) {
   if (a === undefined || a === "") return false;
@@ -34,13 +34,14 @@ function usePlayer() {
   return { playing, play, stop };
 }
 
-export default function ExamPlayer({ set, back }: { set: ExamSet; back: { href: string; label: string } }) {
+export default function ExamPlayer({ set, back }: { set: ExamSet; back?: { href: string; label: string } }) {
   const { data: session } = useSession();
   const [ans, setAns] = useState<Record<number, number | string>>({});
   const [done, setDone] = useState(false);
   const [rate, setRate] = useState(0.95);
   const [xp, setXp] = useState<number | null>(null);
   const p = usePlayer();
+  const top = useRef<HTMLDivElement>(null);
   const correct = set.items.filter((it, i) => isRight(it, ans[i])).length;
   const score = Math.round((correct / set.items.length) * 100);
   const answered = Object.values(ans).filter((v) => v !== "").length;
@@ -48,7 +49,7 @@ export default function ExamPlayer({ set, back }: { set: ExamSet; back: { href: 
   async function submit() {
     p.stop();
     setDone(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     if (session) {
       const r = await api<{ xp: number }>("/api/skill", { kind: "exam", taskId: set.id, score }).catch(() => null);
       if (r) setXp(r.xp);
@@ -63,8 +64,8 @@ export default function ExamPlayer({ set, back }: { set: ExamSet; back: { href: 
   );
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <Link href={back.href} className="text-sm text-slate-500">← {back.label}</Link>
+    <div ref={top} className="max-w-3xl mx-auto scroll-mt-20">
+      {back && <Link href={back.href} className="text-sm text-slate-500">← {back.label}</Link>}
       <div className="mt-3 mb-4">
         <div className="flex gap-2 items-center flex-wrap mb-1">
           <span className={`chip ${set.exam === "toeic" ? "bg-sky-100 text-sky-700" : set.exam === "ielts" ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}`}>

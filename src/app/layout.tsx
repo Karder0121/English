@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main className="flex-1 w-full max-w-5xl mx-auto px-4 pt-4 pb-6 md:pb-10">{children}</main>
         <footer className="w-full max-w-5xl mx-auto px-4 pb-24 md:pb-6 text-xs text-slate-400 flex gap-3 flex-wrap">
-          <span>© Lexi · The Forum Center</span>
+          <span>© Lexi · Dương Hải</span>
           <Link href="/chinh-sach" className="hover:text-slate-600">Điều khoản và Chính sách bảo mật</Link>
         </footer>
       </body>
