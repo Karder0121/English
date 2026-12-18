@@ -67,7 +67,9 @@ export default function ExamPlayer({ set, back }: { set: ExamSet; back: { href: 
       <Link href={back.href} className="text-sm text-slate-500">← {back.label}</Link>
       <div className="mt-3 mb-4">
         <div className="flex gap-2 items-center flex-wrap mb-1">
-          <span className={`chip ${set.exam === "toeic" ? "bg-sky-100 text-sky-700" : "bg-rose-100 text-rose-700"}`}>{set.exam.toUpperCase()} · {set.part}</span>
+          <span className={`chip ${set.exam === "toeic" ? "bg-sky-100 text-sky-700" : set.exam === "ielts" ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}`}>
+            {set.exam === "general" ? `Trình độ ${set.part}` : `${set.exam.toUpperCase()} · ${set.part}`}
+          </span>
           <span className="text-xs text-slate-500">⏱ khoảng {set.minutes} phút · {set.items.length} câu</span>
         </div>
         <h1 className="text-2xl font-bold">{set.title}</h1>
@@ -163,7 +165,7 @@ export default function ExamPlayer({ set, back }: { set: ExamSet; back: { href: 
           </button>
         </div>
       )}
-      <p className="text-xs text-slate-400 mt-6">Đề do Lexi tự soạn theo đúng dạng đề {set.exam.toUpperCase()}, không lấy từ đề thi thật.</p>
+      <p className="text-xs text-slate-400 mt-6">{set.exam === "general" ? "Bài do Lexi tự soạn." : `Đề do Lexi tự soạn theo đúng dạng đề ${set.exam.toUpperCase()}, không lấy từ đề thi thật.`}</p>
     </div>
   );
 }

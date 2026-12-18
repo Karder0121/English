@@ -23,7 +23,7 @@ export type Item = ChoiceItem | GapItem;
 
 export type ExamSet = {
   id: string;
-  exam: "toeic" | "ielts";
+  exam: "toeic" | "ielts" | "general";
   skill: "listening" | "reading";
   part: string;         // e.g. "Part 5"
   title: string;
@@ -41,6 +41,9 @@ const P2 = (question: string, opts: [string, string, string], answer: number, ex
   kind: "choice", q: "Nghe và chọn A, B hoặc C.", options: ["A", "B", "C"], answer, explain, hideOptions: true,
   audio: [{ s: "A", en: question }, { s: "B", en: `A. ${opts[0]}` }, { s: "B", en: `B. ${opts[1]}` }, { s: "B", en: `C. ${opts[2]}` }],
 });
+
+import { READING_MORE } from "./exams_reading";
+import { LISTENING_MORE } from "./exams_listening";
 
 export const EXAMS: ExamSet[] = [
   /* ===================== TOEIC ===================== */
@@ -317,6 +320,8 @@ Sleep also plays a role. During sleep, the brain appears to replay and organise 
       G("9. During sleep, the brain seems to replay and ____ information.", ["organise", "organize"], "Đoạn 4: 'replay and organise information'."),
     ],
   },
+  ...READING_MORE,
+  ...LISTENING_MORE,
 ];
 
 export const getExam = (id: string) => EXAMS.find((e) => e.id === id);
