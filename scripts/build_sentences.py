@@ -1,4 +1,4 @@
-# Builds src/data/sentences.json: longer English–Vietnamese sentences from Tatoeba (CC BY 2.0 FR),
+# Builds src/data/vocab/sentences.json: longer English–Vietnamese sentences from Tatoeba (CC BY 2.0 FR),
 # grouped into everyday communication categories by keywords.
 import json, re
 CATS = [
@@ -33,6 +33,6 @@ for line in open("data-src/tatoeba_en_vi.tsv", encoding="utf-8"):
     rows.append({"id": int(eid), "en": en, "vi": vi, "c": best, "n": n})
 rows.sort(key=lambda r: (r["n"], r["id"]))
 cats = [{"id": c, "title": t} for c, t, _ in CATS] + [{"id": "khac", "title": "Câu thông dụng khác"}]
-json.dump({"cats": cats, "rows": rows}, open("src/data/sentences.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"cats": cats, "rows": rows}, open("src/data/vocab/sentences.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 from collections import Counter
 print(len(rows), Counter(r["c"] for r in rows).most_common())

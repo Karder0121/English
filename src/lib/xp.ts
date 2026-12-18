@@ -23,6 +23,6 @@ export async function awardXp(userId: string, xp: number, extra: { reviews?: num
     });
   let streak = p.streak;
   if (p.lastStudyDay !== today) streak = p.lastStudyDay === addDays(today, -1) ? p.streak + 1 : 1;
-  await db.update(profile).set({ xp: p.xp + xp, streak, lastStudyDay: today }).where(eq(profile.userId, userId));
+  await db.update(profile).set({ xp: sql`${profile.xp} + ${xp}`, streak, lastStudyDay: today }).where(eq(profile.userId, userId));
   return streak;
 }

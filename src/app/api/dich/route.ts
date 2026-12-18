@@ -4,7 +4,7 @@ import { getUser, unauthorized } from "@/lib/session";
 import { awardXp } from "@/lib/xp";
 import { schedule, type Grade } from "@/lib/srs";
 import { LEVELS, WORDS, randomSample } from "@/lib/words";
-import data from "@/data/sentences.json";
+import data from "@/data/vocab/sentences.json";
 import { and, asc, eq, inArray, like, lte, sql } from "drizzle-orm";
 
 type Row = { id: number; en: string; vi: string; c: string; n: number };
@@ -86,13 +86,14 @@ export async function POST(req: Request) {
     (await db.select().from(transProgress).where(and(eq(transProgress.userId, user.id), inArray(transProgress.itemKey, keys)))).map((r) => [r.itemKey, r]),
   );
   const now = new Date();
-  for (const r of list) {
+  const writes = list.map((r) => {
     const prev = existing.get(r.key) ?? { ease: 2.5, interval: 0, reps: 0, lapses: 0 };
     const next = schedule(prev, r.grade as Grade);
-    await db.insert(transProgress)
+    return db.insert(transProgress)
       .values({ userId: user.id, itemKey: r.key, ...next, updatedAt: now })
       .onConflictDoUpdate({ target: [transProgress.userId, transProgress.itemKey], set: { ...next, updatedAt: now } });
-  }
+  });
+  await db.batch(writes as [(typeof writes)[number], ...typeof writes]); // one round trip instead of up to 30
   const correct = list.filter((r) => r.grade >= 2).length;
   const xp = 3 + correct * 2;
   await awardXp(user.id, xp);

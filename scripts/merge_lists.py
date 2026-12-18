@@ -2,7 +2,7 @@
 # (Vietnamese meanings in data-src/lists/new_vi_*.txt, written by hand). Safe to re-run.
 import json, glob, csv
 LISTS = {"ngsl": "NGSL_12_stats.csv", "nawl": "NAWL_12_stats.csv", "tsl": "TSL_12_stats.csv", "bsl": "BSL_120_stats.csv"}
-d = json.load(open("src/data/words.json", encoding="utf-8"))
+d = json.load(open("src/data/vocab/words.json", encoding="utf-8"))
 members = {}
 for key, f in LISTS.items():
     rows = list(csv.reader(open(f"data-src/lists/{f}", encoding="latin-1")))[1:]
@@ -31,6 +31,6 @@ for e in d:
     for a in e["alt"]: ls |= members.get(a.lower(), set())
     if ls: e["lists"] = sorted(ls)
     elif "lists" in e: del e["lists"]
-json.dump(d, open("src/data/words.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump(d, open("src/data/vocab/words.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 from collections import Counter
 print("added", added, "total", len(d), Counter(l for e in d for l in e.get("lists", [])))

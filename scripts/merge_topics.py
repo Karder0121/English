@@ -22,12 +22,12 @@ for f in sorted(glob.glob("data-src/topics/*.txt")):
         for w in words.split(","):
             w = w.strip()
             if w: tags.setdefault(w.lower(), set()).add(code)
-d = json.load(open("src/data/words.json", encoding="utf-8"))
+d = json.load(open("src/data/vocab/words.json", encoding="utf-8"))
 for e in d:
     if "src" not in e: e["src"] = e["topics"]
     t = {MAP[x] for x in e["src"] if x in MAP} | tags.get(e["w"].lower(), set())
     e["topics"] = sorted(t)
-json.dump(d, open("src/data/words.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump(d, open("src/data/vocab/words.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 from collections import Counter
 c = Counter(x for e in d for x in e["topics"])
 print("tagged", sum(1 for e in d if e["topics"]), "of", len(d)); print(sorted(c.items(), key=lambda x: -x[1]))

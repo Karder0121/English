@@ -1,4 +1,4 @@
-import data from "@/data/examples.json";
+import data from "@/data/vocab/examples.json";
 
 const EX = data as unknown as Record<string, [string, string][]>;
 

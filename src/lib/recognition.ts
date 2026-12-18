@@ -19,7 +19,7 @@ function getCtor(): (new () => Rec) | null {
 }
 
 // Browsers known to have the API but no working speech service.
-export function browserWithoutSpeech(): string | null {
+function browserWithoutSpeech(): string | null {
   if (typeof navigator === "undefined") return null;
   const ua = navigator.userAgent;
   if (/coc_coc_browser/i.test(ua)) return "Cốc Cốc";

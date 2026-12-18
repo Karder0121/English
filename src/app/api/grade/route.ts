@@ -13,6 +13,8 @@ export const maxDuration = 120;
 
 // Max AI gradings per learner per day, to keep the API bill under control.
 const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT ?? 15);
+// Max AI gradings per day for the whole site (all learners together): a hard ceiling on the daily bill.
+const SITE_DAILY_LIMIT = Number(process.env.AI_SITE_DAILY_LIMIT ?? 300);
 
 const Grade = z.object({
   score: z.number().describe("Overall score from 0 to 100"),
@@ -60,6 +62,13 @@ export async function POST(req: Request) {
     .where(and(eq(skillAttempt.userId, user.id), eq(skillAttempt.ai, true), gte(skillAttempt.createdAt, today)));
   if (Number(n) >= DAILY_LIMIT) {
     return Response.json({ error: `Hôm nay bạn đã dùng hết ${DAILY_LIMIT} lượt chấm bằng AI. Ngày mai bạn quay lại nhé.` }, { status: 429 });
+  }
+  const [{ all }] = await db
+    .select({ all: sql<number>`count(*)` })
+    .from(skillAttempt)
+    .where(and(eq(skillAttempt.ai, true), gte(skillAttempt.createdAt, today)));
+  if (Number(all) >= SITE_DAILY_LIMIT) {
+    return Response.json({ error: "Hôm nay hệ thống chấm AI đã hết lượt chung. Bạn xem bài mẫu và tự chấm, ngày mai thử lại nhé." }, { status: 429 });
   }
 
   const taskText = "task" in task

@@ -1,6 +1,6 @@
-# Merge Vietnamese meanings (data-src/vi*.txt, "word=meaning" per line) into src/data/words.json
+# Merge Vietnamese meanings (data-src/vi*.txt, "word=meaning" per line) into src/data/vocab/words.json
 import json, glob
-d = json.load(open("src/data/words.json", encoding="utf-8"))
+d = json.load(open("src/data/vocab/words.json", encoding="utf-8"))
 vi = {}
 for f in sorted(glob.glob("data-src/vi*.txt")):
     for l in open(f, encoding="utf-8"):
@@ -12,5 +12,5 @@ n = 0
 for e in d:
     if e["w"] in vi:
         e["vi"] = vi[e["w"]]; n += 1
-json.dump(d, open("src/data/words.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump(d, open("src/data/vocab/words.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("merged", n)

@@ -17,4 +17,3 @@ export const MATERIALS: Material[] = [
     source: "https://www.forumflashstudy.com/hoc-lieu/hl-mwf744dy",
   },
 ];
-export const getMaterial = (id: string) => MATERIALS.find((m) => m.id === id);

@@ -20,7 +20,7 @@ export const session = sqliteTable("session", {
   ipAddress: text("ip_address"),
   userAgent: text("user_agent"),
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
-});
+}, (t) => [index("session_user_idx").on(t.userId)]);
 
 export const account = sqliteTable("account", {
   id: text("id").primaryKey(),
@@ -36,7 +36,7 @@ export const account = sqliteTable("account", {
   password: text("password"),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
-});
+}, (t) => [index("account_user_idx").on(t.userId)]);
 
 export const verification = sqliteTable("verification", {
   id: text("id").primaryKey(),
@@ -45,6 +45,14 @@ export const verification = sqliteTable("verification", {
   expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
   createdAt: integer("created_at", { mode: "timestamp_ms" }),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }),
+}, (t) => [index("verification_identifier_idx").on(t.identifier)]);
+
+// Login / sign-up rate limits, shared by all server instances (better-auth, storage: "database")
+export const rateLimit = sqliteTable("rate_limit", {
+  id: text("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  count: integer("count").notNull(),
+  lastRequest: integer("last_request").notNull(),
 });
 
 // ---- app tables ----
@@ -106,11 +114,16 @@ export const conversationProgress = sqliteTable(
 );
 
 // Shared cache of Vietnamese machine translations for English definitions and examples
-export const translationCache = sqliteTable("translation_cache", {
-  src: text("src").primaryKey(),
-  vi: text("vi").notNull(),
-  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
-});
+export const translationCache = sqliteTable(
+  "translation_cache",
+  {
+    src: text("src").primaryKey(),
+    vi: text("vi").notNull(),
+    savedBy: text("saved_by"), // user who sent it, so bad entries can be traced and removed
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [index("tc_saved_by_idx").on(t.savedBy, t.createdAt)],
+);
 
 // Best score per listening/dictation lesson
 export const listeningProgress = sqliteTable(
@@ -137,7 +150,7 @@ export const skillAttempt = sqliteTable(
     ai: integer("ai", { mode: "boolean" }).notNull().default(false),
     createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
   },
-  (t) => [index("sa_user_idx").on(t.userId, t.createdAt)],
+  (t) => [index("sa_user_idx").on(t.userId, t.createdAt), index("sa_ai_idx").on(t.ai, t.createdAt)],
 );
 
 // Spaced review of translation practice items ("s<id><dir>" for sentences, "w<id><dir>" for words; dir = ev | ve)

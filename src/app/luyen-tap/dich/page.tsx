@@ -7,13 +7,12 @@ import { speakTTS } from "@/lib/speech";
 import { diffWords, normalize, similarity } from "@/lib/textmatch";
 import LoginPrompt from "@/components/LoginPrompt";
 import { Bar } from "@/components/convo/Exercises";
-import sentences from "@/data/sentences.json";
+import { SENTENCE_CATS as CATS } from "@/data/vocab/sentence-cats";
 
 type Item = { key: string; en: string; vi: string; alt?: string[]; options?: string[]; isNew: boolean };
 type Kind = "sentence" | "word";
 type Dir = "ev" | "ve";
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
-const CATS = sentences.cats as { id: string; title: string }[];
 
 export default function Page() {
   const { data: session, isPending } = useSession();

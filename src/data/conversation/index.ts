@@ -1,4 +1,4 @@
-import { ADV_TOPICS } from "./conversation_adv";
+import { ADV_TOPICS } from "./advanced";
 // Communication topics for the "Giao tiếp" section. All content written originally for Lexi.
 export type Phrase = { en: string; vi: string; note?: string };
 export type Line = { s: "A" | "B"; en: string; vi: string };

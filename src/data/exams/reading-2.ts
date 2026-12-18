@@ -1,5 +1,5 @@
 // Reading sets, batch 2. All texts and questions are original, written for Lexi.
-import type { ExamSet, ChoiceItem, GapItem } from "./exams";
+import type { ExamSet, ChoiceItem, GapItem } from "./index";
 
 const C = (q: string, options: string[], answer: number, explain: string): ChoiceItem => ({ kind: "choice", q, options, answer, explain });
 const G = (q: string, answer: string[], explain: string): GapItem => ({ kind: "gap", q, answer, explain });

@@ -1,4 +1,4 @@
-import type { Topic } from "./conversation";
+import type { Topic } from "./index";
 
 // Chủ đề giao tiếp nâng cao (B2–C1). Nội dung tự soạn.
 export const ADV_TOPICS: Topic[] = [

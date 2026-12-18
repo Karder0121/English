@@ -11,5 +11,17 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "sqlite", schema }),
   emailAndPassword: { enabled: true, minPasswordLength: 8 },
   session: { expiresIn: 60 * 60 * 24 * 30 },
+  // Limits per IP, stored in the database so they hold across all server instances.
+  // Sign-up allows a whole class on one network (e.g. a language centre) to register together.
+  rateLimit: {
+    enabled: process.env.NODE_ENV === "production",
+    storage: "database",
+    window: 60,
+    max: 100,
+    customRules: {
+      "/sign-up/email": { window: 600, max: 40 },
+      "/sign-in/email": { window: 60, max: 20 },
+    },
+  },
   plugins: [nextCookies()],
 });

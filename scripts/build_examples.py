@@ -1,8 +1,8 @@
-# Builds src/data/examples.json: up to 3 short human-translated English–Vietnamese example
+# Builds src/data/vocab/examples.json: up to 3 short human-translated English–Vietnamese example
 # sentences per word from Tatoeba (CC BY 2.0 FR).
 import json, re
 BAD = re.compile(r"\b(sex|sexual|semen|naked|nude|suicide|rape|bitch|fuck|shit|porn|prostitute|underwear)\b", re.I)
-words = json.load(open("src/data/words.json", encoding="utf-8"))
+words = json.load(open("src/data/vocab/words.json", encoding="utf-8"))
 pairs = []
 for line in open("data-src/tatoeba_en_vi.tsv", encoding="utf-8"):
     if line.startswith("#"): continue
@@ -34,5 +34,5 @@ for wd in words:
         seen.add(en); ex.append([en, vi])
         if len(ex) == 3: break
     if ex: out[key] = ex
-json.dump(out, open("src/data/examples.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump(out, open("src/data/vocab/examples.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("words with examples:", len(out), "of", len({w["w"] for w in words}))

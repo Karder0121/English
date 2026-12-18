@@ -43,6 +43,13 @@
       "when": 1797589158160,
       "tag": "0005_elite_juggernaut",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797591917764,
+      "tag": "0006_puzzling_bloodstorm",
+      "breakpoints": true
     }
   ]
 }

@@ -42,10 +42,10 @@ const P2 = (question: string, opts: [string, string, string], answer: number, ex
   audio: [{ s: "A", en: question }, { s: "B", en: `A. ${opts[0]}` }, { s: "B", en: `B. ${opts[1]}` }, { s: "B", en: `C. ${opts[2]}` }],
 });
 
-import { READING_MORE } from "./exams_reading";
-import { LISTENING_MORE } from "./exams_listening";
-import { READING_MORE2 } from "./exams_reading2";
-import { LISTENING_MORE2 } from "./exams_listening2";
+import { READING_MORE } from "./reading-1";
+import { LISTENING_MORE } from "./listening-1";
+import { READING_MORE2 } from "./reading-2";
+import { LISTENING_MORE2 } from "./listening-2";
 
 export const EXAMS: ExamSet[] = [
   /* ===================== TOEIC ===================== */
