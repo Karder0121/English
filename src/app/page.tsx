@@ -75,7 +75,7 @@ function Dashboard() {
             <span className="text-2xl">💬</span>
             <h3 className="font-semibold">Giao tiếp</h3>
           </div>
-          <p className="text-sm text-slate-600">8 chủ đề đời thường: mẫu câu, hội thoại, luyện nghe, nói, đọc, viết</p>
+          <p className="text-sm text-slate-600">18 chủ đề từ A1 đến C1: mẫu câu, hội thoại, luyện phản xạ</p>
         </Link>
         <Link href="/luyen-tap/dich" className="card p-5 hover:border-indigo-300">
           <div className="flex items-center gap-2 mb-1">
@@ -95,10 +95,10 @@ function Landing() {
     <div className="space-y-10 py-6">
       <section className="text-center max-w-2xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-          Học từ vựng tiếng Anh <span className="text-indigo-600">mỗi ngày</span>, đúng trình độ của bạn
+          Học tiếng Anh <span className="text-indigo-600">mỗi ngày</span>, đúng trình độ của bạn
         </h1>
         <p className="text-lg text-slate-600 mb-6">
-          Test đầu vào miễn phí, gần 10.000 từ theo khung CEFR từ nguồn học thuật uy tín, flashcard lặp lại ngắt quãng giúp nhớ lâu.
+          Test đầu vào miễn phí, gần 10.000 từ theo khung CEFR, 18 tình huống giao tiếp và luyện đủ nghe, nói, đọc, viết với đề kiểu TOEIC và IELTS.
         </p>
         <div className="flex gap-3 justify-center flex-wrap">
           <Link href="/signup" className="btn-primary text-lg px-6 py-3">Bắt đầu miễn phí</Link>
@@ -107,16 +107,18 @@ function Landing() {
       </section>
       <section className="grid md:grid-cols-2 gap-4">
         <Feature icon="📝" title="Test trình độ đầu vào" text="Đánh giá từ vựng và ngữ pháp, xếp bạn vào trình độ A1–C2." />
-        <Feature icon="🧠" title="Nhớ lâu với SM-2" text="Thuật toán lặp lại ngắt quãng nhắc bạn ôn đúng lúc sắp quên." />
-        <Feature icon="💬" title="Giao tiếp đời thường" text="8 tình huống thực tế, luyện phản xạ nói bằng giọng nói và chấm tự động." />
-        <Feature icon="🔊" title="Phát âm và ví dụ" text="Nghe phát âm, xem phiên âm IPA, định nghĩa và câu ví dụ cho từng từ." />
+        <Feature icon="🧠" title="Học từ nhớ lâu" text="Flashcard lặp lại ngắt quãng nhắc bạn ôn đúng lúc sắp quên, kèm phát âm, IPA và câu ví dụ có bản dịch." />
+        <Feature icon="💬" title="Giao tiếp theo tình huống" text="18 chủ đề từ A1 đến C1: mẫu câu, hội thoại, luyện phản xạ nói bằng giọng nói." />
+        <Feature icon="✏️" title="Luyện đủ kỹ năng" text="Dịch, nghe chép chính tả, đọc hiểu, nói và viết, có đề kiểu TOEIC/IELTS và AI chấm bài." />
       </section>
       <section className="card p-5 text-sm text-slate-600">
         <h2 className="font-semibold text-slate-800 mb-2">Nguồn dữ liệu</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li>Danh sách từ theo trình độ: <b>CEFR-J Wordlist</b> (Tono Laboratory, ĐH Ngoại ngữ Tokyo) và <b>Octanove Vocabulary Profile C1/C2</b> (CC BY-SA 4.0).</li>
           <li>Định nghĩa, phiên âm, ví dụ và audio: <b>Wiktionary</b> qua Free Dictionary API (CC BY-SA).</li>
-          <li>Nghĩa tiếng Việt: biên soạn cho Lexi.</li>
+          <li>Danh sách từ theo mục tiêu: <b>NGSL, NAWL, TSL, BSL</b> (Browne, Culligan &amp; Phillips, CC BY-SA 4.0).</li>
+          <li>Câu ví dụ và câu dịch Anh–Việt: <b>Tatoeba</b> (tatoeba.org, CC BY 2.0 FR).</li>
+          <li>Nghĩa tiếng Việt, hội thoại, bài nghe, bài đọc và đề luyện: biên soạn cho Lexi. Đề TOEIC/IELTS chỉ theo đúng dạng đề, không lấy từ đề thi thật.</li>
         </ul>
       </section>
     </div>

@@ -6,8 +6,8 @@ import { useSession, signOut } from "@/lib/auth-client";
 const LINKS = [
   { href: "/", label: "Trang chủ", icon: "🏠" },
   { href: "/learn", label: "Học từ", icon: "🧠" },
-  { href: "/luyen-tap", label: "Luyện tập", icon: "✏️" },
   { href: "/giao-tiep", label: "Giao tiếp", icon: "💬" },
+  { href: "/luyen-tap", label: "Luyện tập", icon: "✏️" },
   { href: "/progress", label: "Tiến độ", icon: "📈" },
   { href: "/placement", label: "Test", icon: "📝", desktopOnly: true },
 ];
