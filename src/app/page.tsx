@@ -68,7 +68,7 @@ function Dashboard() {
             <h3 className="font-semibold">Luyện tập</h3>
             <span className="chip bg-emerald-100 text-emerald-700 ml-auto">Mới</span>
           </div>
-          <p className="text-sm text-slate-600">Từ vựng, nghe chép chính tả, luyện nói và luyện viết, có AI chấm điểm</p>
+          <p className="text-sm text-slate-600">Từ vựng, nghe, đọc, nói, viết và đề dạng TOEIC · IELTS, có AI chấm bài</p>
         </Link>
         <Link href="/giao-tiep" className="card p-5 hover:border-indigo-300">
           <div className="flex items-center gap-2 mb-1">
@@ -84,7 +84,6 @@ function Dashboard() {
           </div>
           <p className="text-sm text-slate-600">8.648 từ từ A1 đến C2, có nghĩa tiếng Việt, phát âm và ví dụ</p>
         </Link>
-        <Soon icon="🎯" title="IELTS · TOEIC" text="Luyện đề đúng định dạng, có chấm điểm" />
         <Soon icon="🎮" title="Game ôn tập" text="Ghép từ, nghe chép chính tả, xếp câu, bảng xếp hạng" />
       </div>
     </div>

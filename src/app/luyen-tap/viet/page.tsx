@@ -4,6 +4,7 @@ import { WRITING, type WritingTask } from "@/data/prompts";
 import { useSession } from "@/lib/auth-client";
 import { LEVEL_COLOR } from "@/lib/labels";
 import LoginPrompt from "@/components/LoginPrompt";
+import ForumMaterials from "@/components/ForumMaterials";
 import { AiNote, GradeView, ScoreBadge, SelfGrade, bestOf, useGrader, useSkill } from "@/components/skills/Grading";
 
 export default function Page() {
@@ -18,6 +19,7 @@ export default function Page() {
       <h1 className="text-2xl font-bold mb-1">Luyện viết</h1>
       <p className="text-slate-500 text-sm mb-3">Chọn một đề, viết bài bằng tiếng Anh rồi nộp. AI sẽ chấm điểm, chỉ ra lỗi, giải thích bằng tiếng Việt và viết lại bài cho hay hơn.</p>
       <div className="mb-5"><AiNote info={skill.data} /></div>
+      <ForumMaterials group="IELTS" />
       <div className="grid sm:grid-cols-2 gap-3">
         {WRITING.map((w) => (
           <button key={w.id} onClick={() => setTask(w)} className="card p-4 text-left hover:border-indigo-300">

@@ -3,6 +3,7 @@ import { skillAttempt } from "@/db/schema";
 import { getUser, unauthorized } from "@/lib/session";
 import { awardXp } from "@/lib/xp";
 import { getSpeaking, getWriting } from "@/data/prompts";
+import { getExam } from "@/data/exams";
 import { and, eq, gte, sql } from "drizzle-orm";
 import { dayKey } from "@/lib/day";
 
@@ -24,12 +25,12 @@ export async function GET() {
   return Response.json({ rows, aiEnabled: !!process.env.ANTHROPIC_API_KEY, aiLeft: Math.max(0, DAILY_LIMIT - Number(n)) });
 }
 
-// Saves an attempt graded without AI (reading aloud, self-check).
+// Saves an attempt graded without AI (reading aloud, self-check, exam sets).
 export async function POST(req: Request) {
   const user = await getUser();
   if (!user) return unauthorized();
   const { kind, taskId, score } = (await req.json().catch(() => ({}))) as { kind?: string; taskId?: string; score?: number };
-  const ok = kind === "read" ? typeof taskId === "string" && taskId.length < 80 : kind === "write" ? !!getWriting(taskId ?? "") : kind === "speak" ? !!getSpeaking(taskId ?? "") : false;
+  const ok = kind === "read" ? typeof taskId === "string" && taskId.length < 80 : kind === "write" ? !!getWriting(taskId ?? "") : kind === "speak" ? !!getSpeaking(taskId ?? "") : kind === "exam" ? !!getExam(taskId ?? "") : false;
   if (!ok || !Number.isFinite(score)) return Response.json({ error: "Dữ liệu không hợp lệ" }, { status: 400 });
   const s = Math.max(0, Math.min(100, Math.round(score!)));
   await db.insert(skillAttempt).values({ userId: user.id, kind: kind!, taskId: taskId!, score: s, ai: false, createdAt: new Date() });
