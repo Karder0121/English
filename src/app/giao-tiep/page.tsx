@@ -30,6 +30,10 @@ export default function Conversation() {
         Học mẫu câu theo tình huống đời thường, nghe hội thoại mẫu rồi luyện đủ
         4 kỹ năng: nghe, nói, đọc, viết.
       </p>
+      <Link href="/giao-tiep/lo-trinh" className="block rounded-2xl bg-indigo-700 text-white p-5 mb-6 hover:bg-indigo-800">
+        <h2 className="text-lg font-bold">Lộ trình giao tiếp 30 ngày →</h2>
+        <p className="text-indigo-100 text-sm mt-1">Chưa biết bắt đầu từ đâu? Học theo 6 chặng, mỗi ngày một tình huống, cuối chặng có bài kiểm tra.</p>
+      </Link>
       {GROUPS.map((g) => (
         <section key={g.name} className="mb-6">
           <h2 className="font-semibold text-slate-700 mb-2">{g.name}</h2>

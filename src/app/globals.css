@@ -28,3 +28,7 @@ body {
 .flip-inner.flipped { transform: rotateY(180deg); }
 .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flip-back { transform: rotateY(180deg); }
+
+/* Thanh đếm 3 giây trong bài phản xạ */
+.countdown { animation: countdown 3s linear forwards; }
+@keyframes countdown { to { transform: scaleX(0); } }
