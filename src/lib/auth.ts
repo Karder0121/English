@@ -6,9 +6,14 @@ import * as schema from "@/db/schema";
 import { sendEmail } from "./email";
 
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// Bản xem thử của Vercel chạy ở địa chỉ riêng: cho phép đăng nhập từ chính địa chỉ đó. Bản chính thức không đổi.
+const previewOrigins = process.env.VERCEL_ENV === "preview"
+  ? [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL].filter((h): h is string => !!h).map((h) => `https://${h}`)
+  : [];
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL ?? (vercelUrl ? `https://${vercelUrl}` : undefined),
+  trustedOrigins: previewOrigins,
   database: drizzleAdapter(db, { provider: "sqlite", schema }),
   emailAndPassword: {
     enabled: true,
