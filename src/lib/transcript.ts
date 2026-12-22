@@ -25,6 +25,22 @@ export function parseTranscript(raw: string): Line[] {
     else if (cues.length && !/^\d+$/.test(line)) cues[cues.length - 1].text += ` ${line.replace(SPOKEN, "")}`;
   }
   const good = cues.map((c) => ({ ...c, text: clean(c.text) })).filter((c) => c.text).sort((a, b) => a.from - b.from).slice(0, MAX_LINES);
+  return toLines(good);
+}
+
+// Lời thoại do AI nghe và chép, mốc giờ dạng "1:05.3".
+export type AiLine = { start?: string; end?: string; en?: string; vi?: string };
+export function linesFromAi(list: AiLine[]): Line[] {
+  const cues = list.flatMap((l) => {
+    const from = seconds(String(l.start ?? ""));
+    const text = clean(String(l.en ?? ""));
+    return from === null || !text ? [] : [{ from, to: seconds(String(l.end ?? "")) ?? undefined, text, vi: String(l.vi ?? "").trim() || undefined }];
+  });
+  return toLines(cues.sort((a, b) => a.from - b.from).slice(0, MAX_LINES));
+}
+
+type Cue = { from: number; to?: number; text: string; vi?: string };
+function toLines(good: Cue[]): Line[] {
   return good.map((c, i) => {
     const words = c.text.split(" ");
     const next = good[i + 1]?.from ?? Infinity;
@@ -33,7 +49,7 @@ export function parseTranscript(raw: string): Line[] {
     const total = words.reduce((n, w) => n + w.length + 1, 0);
     let past = 0;
     const w = words.map((x) => { const at = c.from + ((to - c.from) * past) / total; past += x.length + 1; return Math.round(at * 100) / 100; });
-    return { from: c.from, to, en: c.text, w };
+    return { from: c.from, to, en: c.text, ...(c.vi && { vi: c.vi }), w };
   });
 }
 

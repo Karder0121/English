@@ -60,7 +60,7 @@ export async function buildPlan(userId: string, level: string, words: { due: num
   const step = road.length ? nextStep(Object.fromEntries(road.map((r) => [r.activity, r.best]))) : null;
   const t = pick(TOPICS, tLevel, (x) => passed(x.id) >= ACTIVITIES.length);
   if (step) items.push({ key: "convo", icon: "💬", label: "Lộ trình giao tiếp", title: step.title, href: step.href, done: road.some((r) => r.updatedAt.getTime() >= startOfToday.getTime()) });
-  else if (t) items.push({ key: "convo", icon: "💬", label: "Giao tiếp", title: `${t.title} (${passed(t.id)}/${ACTIVITIES.length} phần)`, href: `/giao-tiep/${t.id}`, done: convo.some((r) => r.updatedAt.getTime() >= startOfToday.getTime()) });
+  else if (t) items.push({ key: "convo", icon: "💬", label: "Giao tiếp", title: `${t.title} (${passed(t.id)}/${ACTIVITIES.length} phần)`, href: `/giao-tiep/${t.id}`, done: convo.some((r) => r.topicId !== "video-ai" && r.updatedAt.getTime() >= startOfToday.getTime()) });
 
   // One skill per day, rotating through the week.
   const weekday = new Date(`${today}T12:00:00Z`).getUTCDay(); // 0 = Sunday
