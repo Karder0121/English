@@ -37,10 +37,11 @@ export default function Page() {
         <ul className="list-disc pl-5 space-y-1">
           <li><b>Vercel</b> (máy chủ web) và <b>Turso</b> (cơ sở dữ liệu) lưu trữ website và dữ liệu tài khoản.</li>
           <li><b>Anthropic (Claude)</b>: khi bạn bấm chấm bài Nói/Viết bằng AI, nội dung bài làm được gửi đến Anthropic để chấm. Lexi không gửi tên hay email của bạn kèm bài làm.</li>
+          <li><b>Google Gemini</b>: với tài khoản được bật tính năng tự chép lời, link video YouTube bạn dán được gửi đến Google để AI nghe và chép lại. Lexi không gửi tên hay email của bạn kèm theo.</li>
           <li><b>Resend</b>: gửi email đặt lại mật khẩu (khi tính năng này được bật).</li>
           <li><b>Nhận dạng giọng nói</b> do trình duyệt của bạn cung cấp (ví dụ Chrome có thể gửi âm thanh đến Google để chuyển thành chữ). Lexi không lưu bản ghi âm.</li>
           <li><b>Free Dictionary API</b> và <b>MyMemory</b>: tra nghĩa, phiên âm và dịch câu ví dụ. Chỉ gửi từ hoặc câu tiếng Anh cần tra, không gửi thông tin cá nhân.</li>
-          <li><b>YouTube</b> (chế độ hạn chế cookie) và <b>Google Docs</b>: hiển thị học liệu của The Forum khi bạn mở.</li>
+          <li><b>YouTube</b> (chế độ hạn chế cookie) và <b>Google Docs</b>: hiển thị video trong lộ trình giao tiếp và học liệu của The Forum khi bạn mở.</li>
         </ul>
       </section>
 

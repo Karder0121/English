@@ -10,6 +10,9 @@ Bản đang chạy: https://english-nu-nine.vercel.app
 |---|---|
 | Chủ đề Giao tiếp cơ bản (A1–B1) | `src/data/conversation/index.ts` |
 | Chủ đề Giao tiếp nâng cao (B2–C1) | `src/data/conversation/advanced.ts` |
+| Lộ trình giao tiếp 30 ngày (chặng, ngày, câu mẫu, hội thoại, bài kiểm tra) | `src/data/roadmap/` |
+| Video học theo chủ đề, kênh gợi ý | `src/data/roadmap/videos.ts` (lời thoại đóng sẵn chỉ của VOA Learning English, phạm vi công cộng) |
+| Phiên âm IPA | `public/ipa.txt` (tạo từ CMU Pronouncing Dictionary, gói npm `cmu-pronouncing-dictionary`, giấy phép ISC) |
 | Bài nghe chép chính tả | `src/data/listening.ts` |
 | Đề TOEIC/IELTS gốc + bộ 1 | `src/data/exams/index.ts` |
 | Bài đọc theo trình độ, đề đọc thêm | `src/data/exams/reading-1.ts`, `reading-2.ts` |
@@ -54,6 +57,8 @@ scripts/               Script Python tạo file trong src/data/vocab từ data-s
 | `BETTER_AUTH_SECRET` | có | Chuỗi bí mật ngẫu nhiên cho đăng nhập |
 | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | có | Cơ sở dữ liệu (Vercel Marketplace tự điền) |
 | `ANTHROPIC_API_KEY` | không | Bật chấm Nói/Viết bằng AI. Không có thì trang tự chuyển sang bài mẫu + tự chấm |
+| `GEMINI_API_KEY` | không | Tự chép lời thoại khi dán link YouTube (Google AI Studio). Không có thì người học tự dán lời thoại |
+| `AUTO_VIDEO_EMAILS` | không | Email các tài khoản được dùng phần tự chép lời, cách nhau bằng dấu phẩy. Điều khoản của Google không cho mở cho trang có người dưới 18 tuổi |
 | `RESEND_API_KEY` | nên có | Gửi email đặt lại mật khẩu qua Resend (resend.com) |
 | `EMAIL_FROM` | nên có | Địa chỉ gửi, thuộc tên miền đã xác minh trên Resend, ví dụ `Lexi <no-reply@forumflashstudy.com>` |
 | `AI_DAILY_LIMIT` | không | Số lượt chấm AI mỗi người mỗi ngày (mặc định 15) |

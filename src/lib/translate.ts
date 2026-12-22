@@ -29,7 +29,8 @@ async function machine(text: string): Promise<string | null> {
   }
 }
 
-export async function translateAll(texts: string[]): Promise<Record<string, string>> {
+// share = false: không đưa bản dịch lên kho dùng chung (lời thoại người học tự dán vào)
+export async function translateAll(texts: string[], share = true): Promise<Record<string, string>> {
   const cache = load();
   const out: Record<string, string> = {};
   let missing = texts.filter((t) => { if (cache[t]) { out[t] = cache[t]; return false; } return true; });
@@ -45,7 +46,7 @@ export async function translateAll(texts: string[]): Promise<Record<string, stri
     const vi = await machine(t);
     if (vi) { out[t] = vi; cache[t] = vi; fresh.push({ src: t, vi }); }
   }
-  if (fresh.length) {
+  if (share && fresh.length) {
     fetch("/api/translate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ save: fresh }) }).catch(() => {});
   }
   persist();

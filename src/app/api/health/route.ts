@@ -12,7 +12,8 @@ export async function GET() {
   } catch (e) {
     dbStatus = String((e as Error)?.cause ?? (e as Error).message).slice(0, 300);
   }
-  const optionalMissing = ["ANTHROPIC_API_KEY", "EMAIL_FROM"].filter((k) => !process.env[k]);
+  const optionalMissing = ["ANTHROPIC_API_KEY", "AUTO_VIDEO_EMAILS", "EMAIL_FROM"].filter((k) => !process.env[k]);
   if (!process.env.RESEND_API_KEY && !process.env.Resend_key) optionalMissing.push("RESEND_API_KEY");
+  if (!process.env.GEMINI_API_KEY && !process.env.Gemini_key) optionalMissing.push("GEMINI_API_KEY");
   return Response.json({ missingSettings: names, optionalMissing, db: dbStatus, vercelEnv: process.env.VERCEL_ENV ?? null, commit: (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) });
 }
