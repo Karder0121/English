@@ -7,7 +7,7 @@ export function generateStaticParams() {
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const video = getVideo((await params).id);
-  if (!video) notFound();
-  return <VideoLesson key={video.id} video={video} />;
+  const v = getVideo((await params).id);
+  if (!v) notFound();
+  return <VideoLesson key={v.id} lesson={{ youtube: v.youtube, title: v.vi, subtitle: v.title, lines: v.lines, saveAs: v.id, credit: v.page ? { href: v.page, text: "VOA Learning English, learningenglish.voanews.com" } : undefined }} />;
 }

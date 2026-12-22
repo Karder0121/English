@@ -11,7 +11,8 @@ Bản đang chạy: https://english-nu-nine.vercel.app
 | Chủ đề Giao tiếp cơ bản (A1–B1) | `src/data/conversation/index.ts` |
 | Chủ đề Giao tiếp nâng cao (B2–C1) | `src/data/conversation/advanced.ts` |
 | Lộ trình giao tiếp 30 ngày (chặng, ngày, câu mẫu, hội thoại, bài kiểm tra) | `src/data/roadmap/` |
-| Video YouTube nghe chép, danh sách kênh gợi ý | `src/data/roadmap/videos.ts` (video và lời thoại của VOA Learning English, phạm vi công cộng) |
+| Video học theo chủ đề, kênh gợi ý | `src/data/roadmap/videos.ts` (lời thoại đóng sẵn chỉ của VOA Learning English, phạm vi công cộng) |
+| Phiên âm IPA | `public/ipa.txt` (tạo từ CMU Pronouncing Dictionary, gói npm `cmu-pronouncing-dictionary`, giấy phép ISC) |
 | Bài nghe chép chính tả | `src/data/listening.ts` |
 | Đề TOEIC/IELTS gốc + bộ 1 | `src/data/exams/index.ts` |
 | Bài đọc theo trình độ, đề đọc thêm | `src/data/exams/reading-1.ts`, `reading-2.ts` |

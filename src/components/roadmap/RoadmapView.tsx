@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { STAGES, daysOf, dayDone, dayOpen, nextStep, passed, stageOpen, PASS, type Progress } from "@/data/roadmap";
-import { CHANNELS, VIDEOS } from "@/data/roadmap/videos";
+import { videoHref, videosOf } from "@/data/roadmap/videos";
 import { useApi } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import StageArt from "./StageArt";
@@ -45,7 +45,7 @@ export default function RoadmapView() {
           const open = stageOpen(p, s.n);
           const ok = passed(p, s.n);
           const test = p[`test-${s.n}`];
-          const videos = VIDEOS.filter((v) => v.stage === s.n);
+          const videos = videosOf(s.n).slice(0, 2);
           return (
             <li key={s.n} className="card p-4 sm:p-5">
               <div className="flex gap-4 items-center">
@@ -60,7 +60,7 @@ export default function RoadmapView() {
                   <Row key={d.n} open={dayOpen(p, d)} href={`/giao-tiep/lo-trinh/${d.n}`} done={dayDone(p, d.n)} label={`Ngày ${d.n}`} title={d.title} right={dayDone(p, d.n) ? `${p[`day-${d.n}`]}%` : `${d.items.length} câu mới`} />
                 ))}
                 {videos.map((v) => (
-                  <Row key={v.id} open href={`/giao-tiep/lo-trinh/video/${v.id}`} done={p[`video-${v.id}`] !== undefined} label="Video" title={v.vi} right={p[`video-${v.id}`] !== undefined ? `${p[`video-${v.id}`]}%` : `${v.segments.length} đoạn`} />
+                  <Row key={v.id} open href={videoHref(v)} done={p[`video-${v.id}`] !== undefined} label="Video" title={v.vi} right={p[`video-${v.id}`] !== undefined ? `${p[`video-${v.id}`]}%` : v.from} />
                 ))}
                 <Row open={open} href={`/giao-tiep/lo-trinh/kiem-tra/${s.n}`} done={ok} label="Kiểm tra" title="10 câu cuối chặng" right={test !== undefined ? `${test}%` : "Cần 80%"} strong />
               </ul>
@@ -70,20 +70,9 @@ export default function RoadmapView() {
       </ol>
       <p className="text-sm text-slate-500 mt-5">Đã biết phần đầu? Bạn có thể làm luôn bài kiểm tra của chặng đang mở, đạt là qua chặng mà không cần học đủ 5 ngày.</p>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-bold">Kênh YouTube nên xem thêm</h2>
-        <p className="text-slate-600 mt-1 mb-3">Xem theo đúng cách nghe chép: tắt phụ đề, dừng từng đoạn, viết lại rồi mới bật phụ đề để dò.</p>
-        <ul className="card divide-y divide-slate-100">
-          {CHANNELS.map((c) => (
-            <li key={c.handle}>
-              <a href={`https://www.youtube.com/@${c.handle}`} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 p-4 hover:text-indigo-700">
-                <span className="flex-1 min-w-0"><span className="font-semibold">{c.name}</span><span className="block text-sm text-slate-600">{c.vi}</span></span>
-                <span className="chip bg-slate-100 text-slate-600 whitespace-nowrap">{c.level}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Link href="/giao-tiep/lo-trinh/video" className="card p-4 mt-6 flex items-center gap-3 hover:text-indigo-700">
+        <span className="flex-1"><b>Học qua video</b><span className="block text-sm text-slate-600">Hoạt hình, phim ngắn theo từng chủ đề, hoặc dán link YouTube bạn thích.</span></span><span aria-hidden>→</span>
+      </Link>
     </div>
   );
 }

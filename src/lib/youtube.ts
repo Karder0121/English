@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type YTPlayer = {
-  seekTo(s: number, allow: boolean): void; playVideo(): void; pauseVideo(): void; getCurrentTime(): number; getPlayerState(): number;
+  seekTo(s: number, allow: boolean): void; playVideo(): void; pauseVideo(): void; getCurrentTime(): number; getDuration(): number;
   mute(): void; unMute(): void; setPlaybackRate(r: number): void; destroy(): void;
 };
 type YTApi = { Player: new (el: HTMLElement, o: object) => YTPlayer };
@@ -21,12 +21,18 @@ function loadApi(): Promise<YTApi> {
   return loading;
 }
 
-// Trình phát YouTube chính thức, chỉ phát đúng một đoạn từ giây "from" tới giây "to".
+const PLAYING = 1;
+type Stretch = { from: number; to: number; loop: boolean };
+
+// Trình phát YouTube chính thức. `t` là giây đang phát; play(from, to) chỉ phát một đoạn, có thể lặp lại.
 export function useYouTube(videoId: string) {
   const box = useRef<HTMLDivElement>(null);
   const player = useRef<YTPlayer | null>(null);
-  const cancel = useRef<(() => void) | null>(null);
+  const stretch = useRef<Stretch | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [playing, setPlaying] = useState(false);
+  const [t, setT] = useState(0);
+  const [duration, setDuration] = useState(0);
 
   useEffect(() => {
     let gone = false;
@@ -38,33 +44,46 @@ export function useYouTube(videoId: string) {
       player.current = new YT.Player(el, {
         videoId, width: "100%", height: "100%", host: "https://www.youtube-nocookie.com",
         playerVars: { rel: 0, playsinline: 1, cc_load_policy: 0, controls: 0, disablekb: 1, origin: window.location.origin },
-        events: { onReady: () => !gone && setState("ready"), onError: () => !gone && setState("error") },
+        events: {
+          onReady: () => !gone && setState("ready"),
+          onError: () => !gone && setState("error"),
+          onStateChange: (e: { data: number }) => !gone && setPlaying(e.data === PLAYING),
+        },
       });
     }).catch(() => !gone && setState("error"));
-    return () => { gone = true; cancel.current?.(); player.current?.destroy(); player.current = null; host?.replaceChildren(); };
+    return () => { gone = true; player.current?.destroy(); player.current = null; stretch.current = null; host?.replaceChildren(); };
   }, [videoId]);
 
-  const stop = useCallback(() => { cancel.current?.(); player.current?.pauseVideo(); }, []);
-  const playSegment = useCallback((from: number, to: number, opts: { rate?: number; muted?: boolean } = {}) => {
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => {
+      const p = player.current;
+      if (!p) return;
+      const now = p.getCurrentTime();
+      const s = stretch.current;
+      setT(now);
+      setDuration(p.getDuration());
+      if (s && now >= s.to) {
+        if (s.loop) p.seekTo(s.from, true);
+        else { stretch.current = null; p.pauseVideo(); }
+      }
+    }, 60);
+    return () => clearInterval(timer);
+  }, [playing]);
+
+  const pause = useCallback(() => player.current?.pauseVideo(), []);
+  const resume = useCallback(() => { player.current?.unMute(); player.current?.playVideo(); }, []);
+  // Không có "to" thì phát tiếp tới hết video.
+  const play = useCallback((from: number, to?: number, loop = false, muted = false) => {
     const p = player.current;
-    if (!p) return Promise.resolve();
-    cancel.current?.();
-    if (opts.muted) p.mute(); else p.unMute();
-    p.setPlaybackRate(opts.rate ?? 1);
+    if (!p) return;
+    stretch.current = to === undefined ? null : { from, to, loop };
+    if (muted) p.mute(); else p.unMute();
     p.seekTo(from, true);
+    setT(from);
     p.playVideo();
-    return new Promise<void>((resolve) => {
-      let started = false;
-      const end = () => { clearInterval(t); clearTimeout(limit); cancel.current = null; resolve(); };
-      const t = setInterval(() => {
-        const now = p.getCurrentTime();
-        if (now >= from - 0.5 && now < to) started = true;
-        if (started && now >= to) { p.pauseVideo(); end(); }
-      }, 50);
-      // mạng chậm hoặc người học bấm dừng: không chờ mãi
-      const limit = setTimeout(() => { p.pauseVideo(); end(); }, ((to - from) / (opts.rate ?? 1) + 15) * 1000);
-      cancel.current = end;
-    });
   }, []);
-  return { box, state, playSegment, stop };
+  const release = useCallback(() => { stretch.current = null; }, []);
+  const setRate = useCallback((r: number) => player.current?.setPlaybackRate(r), []);
+  return { box, state, playing, t, duration, play, pause, resume, release, setRate };
 }

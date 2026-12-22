@@ -40,7 +40,7 @@ export default function Page() {
           <li><b>Resend</b>: gửi email đặt lại mật khẩu (khi tính năng này được bật).</li>
           <li><b>Nhận dạng giọng nói</b> do trình duyệt của bạn cung cấp (ví dụ Chrome có thể gửi âm thanh đến Google để chuyển thành chữ). Lexi không lưu bản ghi âm.</li>
           <li><b>Free Dictionary API</b> và <b>MyMemory</b>: tra nghĩa, phiên âm và dịch câu ví dụ. Chỉ gửi từ hoặc câu tiếng Anh cần tra, không gửi thông tin cá nhân.</li>
-          <li><b>YouTube</b> (chế độ hạn chế cookie) và <b>Google Docs</b>: hiển thị video của VOA Learning English trong lộ trình giao tiếp và học liệu của The Forum khi bạn mở.</li>
+          <li><b>YouTube</b> (chế độ hạn chế cookie) và <b>Google Docs</b>: hiển thị video trong lộ trình giao tiếp và học liệu của The Forum khi bạn mở.</li>
         </ul>
       </section>
 
