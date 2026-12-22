@@ -49,7 +49,7 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { youtube?: string };
   const id = youtubeId(String(body.youtube ?? ""));
   if (!id) return fail("Link video chưa đúng", 400);
-  const key = process.env.GEMINI_API_KEY;
+  const key = process.env.GEMINI_API_KEY ?? process.env.Gemini_key; // trên Vercel khóa đang đặt tên là Gemini_key
   if (!key || !allowed(user.email)) return Response.json({ auto: false });
 
   const now = new Date();
